@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Find out how to contribute to CatyOS.">
+  <meta name="description" content="Ways to contribute to CatyOS, get started with GitHub, and find official project repositories.">
   <meta name="theme-color" content="#202023">
   <title>Contribute to CatyOS</title>
   <link rel="stylesheet" href="../css/style.css">
@@ -29,7 +29,77 @@
     <div class="container">
       <p class="eyebrow">Build with us</p>
       <h1>Contribute to CatyOS</h1>
-      <p>CatyOS is an open-source project. Visit the <a href="https://github.com/CatyOS" target="_blank" rel="noopener noreferrer">CatyOS GitHub organization</a> to explore the project and contribute.</p>
+      <p>CatyOS grows through the contributions, care, and ideas of its community. Whether you are an experienced developer or making your first open-source contribution, there is a way to help. Contributions are not limited to code: testing, documentation, design, useful feedback, and thoughtful issue reports all matter.</p>
+      <p>Start with the <a href="https://github.com/CatyOS/CONTRIBUTING.md/blob/main/README.md" target="_blank" rel="noopener noreferrer">published CatyOS contribution guide</a>. It describes the project-wide recommendations for issues, commits, and pull requests.</p>
+
+      <section class="gallery-block" aria-labelledby="ways-heading">
+        <p class="eyebrow">Many ways to help</p>
+        <h2 id="ways-heading">Ways to contribute</h2>
+        <ul>
+          <li><strong>ISO and system development:</strong> Help test or improve the system and its build. The <a href="https://github.com/CatyOS/catyos-iso" target="_blank" rel="noopener noreferrer">CatyOS ISO repository</a> and <a href="https://github.com/CatyOS/catyos-packages" target="_blank" rel="noopener noreferrer">package repository</a> are currently private; access is restricted.</li>
+          <li><strong>Website development:</strong> Improve pages, navigation, accessibility, and responsive behaviour in the public <a href="https://github.com/CatyOS/CatyOS-website" target="_blank" rel="noopener noreferrer">CatyOS website repository</a>.</li>
+          <li><strong>Documentation:</strong> Help make setup and project information clear. The <a href="https://github.com/CatyOS/catyos-docs" target="_blank" rel="noopener noreferrer">CatyOS documentation repository</a> is currently private; access is restricted.</li>
+          <li><strong>Bug reporting and testing:</strong> Reproduce issues, verify fixes, and share clear reports with the relevant project. The <a href="https://github.com/CatyOS/CatyOS-website/issues" target="_blank" rel="noopener noreferrer">public website issue tracker</a> is available for website issues.</li>
+          <li><strong>Artwork and visual identity:</strong> Contribute design ideas or artwork. The <a href="https://github.com/CatyOS/catyos-artworks" target="_blank" rel="noopener noreferrer">CatyOS artwork repository</a> is currently private; access is restricted.</li>
+          <li><strong>Feature suggestions and community feedback:</strong> Describe a problem, who it affects, and how an improvement could help. Use the relevant repository's issue tracker when you have access.</li>
+        </ul>
+      </section>
+
+      <section class="gallery-block" aria-labelledby="getting-started-heading">
+        <p class="eyebrow">Your first contribution</p>
+        <h2 id="getting-started-heading">Getting started</h2>
+        <p>The commands below use the public website repository as an example. Open <a href="https://github.com/CatyOS/CatyOS-website" target="_blank" rel="noopener noreferrer">CatyOS/CatyOS-website</a> on GitHub, select <strong>Fork</strong>, and create a copy under your account. For the currently private project repositories, ask a maintainer about access before trying to fork or clone them.</p>
+        <ol>
+          <li>
+            <p>Copy your fork's HTTPS URL from GitHub's <strong>Code</strong> menu and replace <code>YOUR_FORK_URL</code> with it:</p>
+            <pre><code>git clone YOUR_FORK_URL
+cd CatyOS-website</code></pre>
+          </li>
+          <li>
+            <p>Create a branch for your change. This branch name is only an example; the published guide does not prescribe a naming convention:</p>
+            <pre><code>git checkout -b my-change</code></pre>
+          </li>
+          <li><p>Make a focused change and run the checks relevant to the repository. For website changes, preview the page and check it at desktop and mobile widths.</p></li>
+          <li>
+            <p>Stage your changed file, commit it, and push the example branch to your fork. Replace the example file path and branch name with yours:</p>
+            <pre><code>git add path/to/changed-file
+git commit -m "Update website"
+git push origin my-change</code></pre>
+          </li>
+          <li><p>Open a pull request from your fork's branch to the original repository's default branch. Select the original repository as the base and your fork's branch as the compare branch. Give it a clear title and description, explain what changed and why, link related issues, and include screenshots for interface changes where useful.</p></li>
+        </ol>
+      </section>
+
+      <section class="gallery-block" aria-labelledby="guidelines-heading">
+        <p class="eyebrow">Make changes easy to review</p>
+        <h2 id="guidelines-heading">Contribution guidelines</h2>
+        <p>The <a href="https://github.com/CatyOS/CONTRIBUTING.md/blob/main/README.md" target="_blank" rel="noopener noreferrer">published contribution guide</a> asks contributors to check for existing issues, discuss major changes in an issue first, keep pull requests focused, test changes, use clear commit messages, and provide a clear pull request description.</p>
+        <p>As practical recommendations, follow the structure and conventions of the repository you are changing, keep code readable and maintainable, and test before submitting. Never commit credentials, private keys, access tokens, or other sensitive information. These recommendations do not add repository-specific rules beyond the published guide.</p>
+      </section>
+
+      <section class="gallery-block" aria-labelledby="issues-heading">
+        <p class="eyebrow">Share useful details</p>
+        <h2 id="issues-heading">Report bugs and suggest improvements</h2>
+        <p>Before opening an issue, search the relevant repository for an existing report or discussion. The contribution guide recommends checking for duplicates and discussing major changes before starting work.</p>
+        <p>A useful bug report explains how to reproduce the problem, what you expected to happen, what actually happened, and relevant system details. For CatyOS issues, include the version or build information you have and relevant hardware, kernel, or desktop details. Add logs or screenshots when helpful, after removing personal data and secrets.</p>
+        <p>For a feature suggestion, describe the problem or need, who would benefit, and the outcome you have in mind. Keep discussion constructive and open to alternatives.</p>
+        <p><strong>Security issues:</strong> No public CatyOS security reporting policy was found in the website or the <a href="https://github.com/CatyOS/.github" target="_blank" rel="noopener noreferrer">organization's public .github repository</a>. Do not post sensitive vulnerability details in a public issue. Contact a CatyOS maintainer privately to ask for a secure reporting route; a public security contact is not currently documented.</p>
+      </section>
+
+      <section class="gallery-block" aria-labelledby="repositories-heading">
+        <p class="eyebrow">Verified project links</p>
+        <h2 id="repositories-heading">CatyOS repositories</h2>
+        <p>These repository links were verified in the CatyOS organization. The website and contribution guide are public; the ISO, packages, documentation, and artwork repositories are private and require access.</p>
+        <ul>
+          <li><a href="https://github.com/CatyOS" target="_blank" rel="noopener noreferrer">CatyOS GitHub organization</a></li>
+          <li><a href="https://github.com/CatyOS/CatyOS-website" target="_blank" rel="noopener noreferrer">Website repository (public)</a></li>
+          <li><a href="https://github.com/CatyOS/catyos-iso" target="_blank" rel="noopener noreferrer">ISO repository (private)</a></li>
+          <li><a href="https://github.com/CatyOS/catyos-packages" target="_blank" rel="noopener noreferrer">Packages repository (private)</a></li>
+          <li><a href="https://github.com/CatyOS/catyos-docs" target="_blank" rel="noopener noreferrer">Documentation repository (private)</a></li>
+          <li><a href="https://github.com/CatyOS/catyos-artworks" target="_blank" rel="noopener noreferrer">Artwork repository (private)</a></li>
+          <li><a href="https://github.com/CatyOS/CONTRIBUTING.md/blob/main/README.md" target="_blank" rel="noopener noreferrer">Published contribution guide</a></li>
+        </ul>
+      </section>
     </div>
   </main>
   <footer class="site-footer">
