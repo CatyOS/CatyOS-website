@@ -2,7 +2,6 @@
   color-scheme: dark;
   --color-white: #f5f3f7;
   --color-black: #111111;
-  --color-light: #29282d;
   --color-surface: #343139;
   --color-text-secondary: #bdb5c9;
   --color-border: #45414a;
@@ -11,6 +10,8 @@
   --color-violet: #c5b6d7;
   --font-body: "IBM Plex Sans", "Ubuntu Sans", "Segoe UI", Arial, sans-serif;
   --font-heading: "Space Grotesk", "IBM Plex Sans", "Ubuntu Sans", "Segoe UI", Arial, sans-serif;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
   --content-width: 1200px;
 }
 
@@ -27,12 +28,19 @@ body {
   color: var(--color-white);
   font-family: var(--font-body);
   font-size: 16px;
+  font-weight: var(--font-weight-light);
   line-height: 1.65;
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }
 
 main {
   flex: 1;
+  background: var(--color-hero);
+}
+
+section {
+  background: var(--color-hero);
 }
 
 button,
@@ -59,6 +67,18 @@ button:focus-visible {
 .container {
   width: min(var(--content-width), calc(100% - 64px));
   margin-inline: auto;
+}
+
+.section-divider {
+  display: block;
+  width: min(var(--content-width), calc(100% - 64px));
+  margin: 40px auto;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.container > .section-divider {
+  width: 100%;
 }
 
 .skip-link {
@@ -114,9 +134,11 @@ button:focus-visible {
 }
 
 .site-nav a,
-.header-github {
+.header-github,
+.footer-nav a {
   color: var(--color-text-secondary);
   font-size: 14px;
+  font-weight: var(--font-weight-regular);
   transition: color 140ms ease;
 }
 
@@ -128,7 +150,6 @@ button:focus-visible {
 
 .site-nav a[aria-current="page"] {
   color: var(--color-white);
-  font-weight: 600;
 }
 
 .header-github {
@@ -155,16 +176,39 @@ button:focus-visible {
   display: none;
 }
 
+.menu-toggle {
+  font-weight: var(--font-weight-regular);
+}
+
 .site-header a:focus-visible,
 .site-header button:focus-visible {
   outline-color: var(--color-violet);
+}
+
+.hero {
+  height: clamp(980px, calc(100vh - 75px), 1050px);
+  overflow: hidden;
+  color: var(--color-white);
+}
+
+.hero-inner {
+  display: flex;
+  height: 100%;
+  align-items: flex-start;
+  flex-direction: column;
+  padding-block: 64px 0;
+}
+
+.hero-copy {
+  max-width: 860px;
+  padding: 0;
 }
 
 .eyebrow {
   margin: 0 0 18px;
   color: var(--color-text-secondary);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: var(--font-weight-light);
   letter-spacing: 0.13em;
   line-height: 1.4;
   text-transform: uppercase;
@@ -180,10 +224,52 @@ figure {
 
 h1,
 h2,
-h3 {
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-heading);
-  font-weight: 500;
+  font-weight: var(--font-weight-regular);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+strong,
+b {
+  font-weight: var(--font-weight-regular);
+}
+
+h1,
+h2,
+h3 {
   letter-spacing: -0.055em;
+}
+
+.hero h1 {
+  max-width: 900px;
+  margin-bottom: 24px;
+  color: var(--color-white);
+  font-size: clamp(58px, 6.4vw, 86px);
+  letter-spacing: -0.065em;
+  line-height: 1.02;
+}
+
+.hero-description {
+  max-width: 620px;
+  margin-bottom: 28px;
+  color: #d3d1d8;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .button {
@@ -196,7 +282,7 @@ h3 {
   border: 1px solid var(--color-border);
   border-radius: 6px;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: var(--font-weight-regular);
   transition: background-color 140ms ease, color 140ms ease;
 }
 
@@ -220,6 +306,17 @@ h3 {
 .button-secondary:hover {
   border-color: var(--color-violet);
   background: rgb(183 174 203 / 8%);
+}
+
+.screenshot-placeholder {
+  display: grid;
+  aspect-ratio: 16 / 10;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: 13px;
 }
 
 .desktop-figure {
@@ -248,10 +345,6 @@ h3 {
 
 .section-space {
   padding-block: 112px;
-}
-
-.introduction {
-  background: var(--color-light);
 }
 
 .intro-layout {
@@ -331,10 +424,6 @@ h3 {
   font-variant-numeric: tabular-nums;
 }
 
-.news-section {
-  background: var(--color-hero);
-}
-
 .news-heading {
   display: flex;
   align-items: end;
@@ -401,7 +490,7 @@ h3 {
   margin-bottom: 7px;
   color: var(--color-violet);
   font-size: 10px;
-  font-weight: 600;
+  font-weight: var(--font-weight-light);
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -525,7 +614,6 @@ h3 {
 }
 
 .download-main {
-  background: var(--color-hero);
   color: var(--color-white);
 }
 
@@ -548,7 +636,6 @@ h3 {
 
 .download-edition-section {
   padding-block: 24px 112px;
-  background: var(--color-light);
 }
 
 .download-edition-grid {
@@ -610,7 +697,7 @@ h3 {
   margin: 3px 0 0;
   color: var(--color-white);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: var(--font-weight-light);
 }
 
 .download-resource-links {
@@ -666,6 +753,14 @@ h3 {
     margin-left: 0;
   }
 
+  .hero-inner {
+    padding-top: 58px;
+  }
+
+  .hero h1 {
+    font-size: clamp(54px, 7.3vw, 72px);
+  }
+
   .desktop-figure {
     max-width: 100%;
   }
@@ -681,6 +776,10 @@ h3 {
 
 @media (max-width: 680px) {
   .container {
+    width: min(var(--content-width), calc(100% - 40px));
+  }
+
+  .section-divider {
     width: min(var(--content-width), calc(100% - 40px));
   }
 
@@ -759,9 +858,31 @@ h3 {
     font-size: 14px;
   }
 
+  .hero-inner {
+    height: auto;
+    padding-block: 48px 32px;
+  }
+
+  .hero-copy {
+    max-width: 100%;
+  }
+
+  .hero h1 {
+    font-size: clamp(42px, 10.5vw, 58px);
+  }
+
+  .hero-description {
+    max-width: 500px;
+    font-size: 16px;
+  }
+
   .desktop-figure {
     width: 100%;
     margin-top: 34px;
+  }
+
+  .hero {
+    height: auto;
   }
 
   .hero-desktop-image {
