@@ -160,26 +160,6 @@ button:focus-visible {
   outline-color: var(--color-violet);
 }
 
-.hero {
-  height: clamp(980px, calc(100vh - 75px), 1050px);
-  overflow: hidden;
-  background: var(--color-hero);
-  color: var(--color-white);
-}
-
-.hero-inner {
-  display: flex;
-  height: 100%;
-  align-items: flex-start;
-  flex-direction: column;
-  padding-block: 64px 0;
-}
-
-.hero-copy {
-  max-width: 860px;
-  padding: 0;
-}
-
 .eyebrow {
   margin: 0 0 18px;
   color: var(--color-text-secondary);
@@ -188,11 +168,6 @@ button:focus-visible {
   letter-spacing: 0.13em;
   line-height: 1.4;
   text-transform: uppercase;
-}
-
-.hero .eyebrow {
-  margin-bottom: 20px;
-  color: var(--color-violet);
 }
 
 h1,
@@ -209,29 +184,6 @@ h3 {
   font-family: var(--font-heading);
   font-weight: 500;
   letter-spacing: -0.055em;
-}
-
-.hero h1 {
-  max-width: 900px;
-  margin-bottom: 24px;
-  color: var(--color-white);
-  font-size: clamp(58px, 6.4vw, 86px);
-  letter-spacing: -0.065em;
-  line-height: 1.02;
-}
-
-.hero-description {
-  max-width: 620px;
-  margin-bottom: 28px;
-  color: #d3d1d8;
-  font-size: 18px;
-  line-height: 1.7;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
 }
 
 .button {
@@ -268,12 +220,6 @@ h3 {
 .button-secondary:hover {
   border-color: var(--color-violet);
   background: rgb(183 174 203 / 8%);
-}
-
-.hero-note {
-  margin: 19px 0 0;
-  color: #aaa1bf;
-  font-size: 12px;
 }
 
 .desktop-figure {
@@ -315,7 +261,7 @@ h3 {
   gap: clamp(48px, 10vw, 150px);
 }
 
-.introduction h2,
+.introduction h1,
 .gallery-heading h2,
 .gallery-heading h3,
 .news-heading h2 {
@@ -368,17 +314,6 @@ h3 {
 .screenshot-item {
   min-width: 0;
   margin: 0;
-}
-
-.screenshot-placeholder {
-  display: grid;
-  aspect-ratio: 16 / 10;
-  place-items: center;
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-text-secondary);
-  font-size: 13px;
 }
 
 .screenshot-item figcaption {
@@ -731,14 +666,6 @@ h3 {
     margin-left: 0;
   }
 
-  .hero-inner {
-    padding-top: 58px;
-  }
-
-  .hero h1 {
-    font-size: clamp(54px, 7.3vw, 72px);
-  }
-
   .desktop-figure {
     max-width: 100%;
   }
@@ -832,24 +759,6 @@ h3 {
     font-size: 14px;
   }
 
-  .hero-inner {
-    height: auto;
-    padding-block: 48px 32px;
-  }
-
-  .hero-copy {
-    max-width: 100%;
-  }
-
-  .hero h1 {
-    font-size: clamp(42px, 10.5vw, 58px);
-  }
-
-  .hero-description {
-    max-width: 500px;
-    font-size: 16px;
-  }
-
   .desktop-figure {
     width: 100%;
     margin-top: 34px;
@@ -857,10 +766,6 @@ h3 {
 
   .hero-desktop-image {
     border-radius: 10px;
-  }
-
-  .hero {
-    height: auto;
   }
 
   .download-heading {
