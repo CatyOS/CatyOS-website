@@ -316,22 +316,18 @@ h3 {
   background: rgb(183 174 203 / 8%);
 }
 
-.screenshot-placeholder {
-  display: grid;
-  aspect-ratio: 16 / 10;
-  place-items: center;
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-text-secondary);
-  font-size: 13px;
-}
-
 .desktop-figure {
   width: 100%;
   max-width: 1180px;
   align-self: center;
   margin: 60px 0 0;
+  aspect-ratio: 16 / 10;
+}
+
+.desktop-figure .hero-desktop-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .hero-desktop-image {
@@ -396,11 +392,13 @@ h3 {
   margin-top: 52px;
 }
 
-.desktop-preview-placeholder {
+.desktop-preview-image {
+  display: block;
+  width: 100%;
   aspect-ratio: 16 / 9;
   border: 1px solid var(--color-border);
   border-radius: 10px;
-  background: var(--color-footer);
+  object-fit: cover;
 }
 
 .desktop-preview-item {
