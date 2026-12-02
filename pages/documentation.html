@@ -28,11 +28,231 @@
       <a class="header-github" href="https://github.com/CatyOS" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </header>
-  <main id="main-content" class="section-space">
+  <main id="main-content" class="documentation-main">
     <div class="container">
       <p class="eyebrow">Guides and resources</p>
       <h1>CatyOS Documentation</h1>
-      <p>Documentation is being prepared. Check back for setup guides and other CatyOS resources.</p>
+
+      <div class="documentation-content">
+        <section class="documentation-section" aria-labelledby="about-documentation">
+          <h2 id="about-documentation">About This Documentation</h2>
+          <p>Welcome to the official CatyOS documentation. This guide introduces the distribution and provides practical information about installation, the KDE Plasma desktop, package management, system configuration, maintenance and troubleshooting.</p>
+          <p>CatyOS is an open-source Linux distribution based on Arch Linux and using the KDE Plasma desktop environment. The documentation is intended to help users understand the system and find reliable guidance for common tasks.</p>
+          <p>CatyOS is an evolving project. Release-specific behaviour, installer options, package selections and system requirements may change. Where a detail depends on a particular release, consult that release's notes and the official project repositories before proceeding.</p>
+        </section>
+
+        <section class="documentation-section" aria-labelledby="documentation-at-a-glance">
+          <h2 id="documentation-at-a-glance">Documentation at a Glance</h2>
+          <p><strong>Getting Started</strong> — understand CatyOS and become familiar with the desktop.</p>
+          <p><strong>Installation Guide</strong> — prepare installation media and follow the release's installation procedure.</p>
+          <p><strong>System Requirements</strong> — review architecture, hardware and compatibility considerations.</p>
+          <p><strong>KDE Plasma Desktop</strong> — learn about the desktop, panels, widgets and customization.</p>
+          <p><strong>Package Management</strong> — use pacman to install, update, search and remove packages.</p>
+          <p><strong>System Configuration</strong> — learn about users, networking, services and terminal use.</p>
+          <p><strong>System Maintenance</strong> — update the system, review logs and manage backups.</p>
+          <p><strong>Troubleshooting</strong> — investigate common boot, network, package and display problems.</p>
+          <p><strong>Frequently Asked Questions</strong> — find answers to common CatyOS questions.</p>
+        </section>
+
+        <section class="documentation-section" aria-labelledby="getting-started">
+          <h2 id="getting-started">1. Getting Started</h2>
+          <h3>About CatyOS</h3>
+          <p>CatyOS is built on the Arch Linux ecosystem and uses KDE Plasma as its desktop environment. The project brings together an Arch-based foundation and a configurable desktop experience for everyday computing.</p>
+          <p>The CatyOS project maintains its own public repositories for distribution development, website content, artwork and related components. Users can follow development, review source code and participate through the project's GitHub organization.</p>
+
+          <h3>Understanding the Desktop</h3>
+          <p>KDE Plasma provides the graphical workspace through which users interact with applications, files and system settings. A typical Plasma desktop includes a panel, application launcher, system tray, notification area and workspace features. The exact appearance and installed components depend on the CatyOS release and its configuration.</p>
+          <p>Open the application launcher to browse installed applications and system tools. System Settings provides access to many desktop preferences, including appearance, display, input devices, shortcuts and network configuration.</p>
+
+          <h3>First Steps</h3>
+          <p>After starting CatyOS, become familiar with the desktop and check that essential hardware works as expected. Confirm network connectivity if internet access is required, check the date and time, and review available storage. Before making significant system changes, back up important personal files.</p>
+        </section>
+
+        <section class="documentation-section" aria-labelledby="installation-guide">
+          <h2 id="installation-guide">2. Installation Guide</h2>
+          <h3>Downloading CatyOS</h3>
+          <p>The CatyOS ISO is the installation image used to start the distribution from a USB drive or a compatible virtual machine. Obtain the image through the <a href="download.html">official CatyOS download channel</a>. Before downloading, review the release information, architecture, image size and publication date.</p>
+          <p>Use official project sources for installation media. If release checksums or signatures are published, verify the downloaded image before writing it to a USB drive.</p>
+
+          <h3>Preparing a Bootable USB</h3>
+          <p>Use a trusted image-writing application to write the ISO image to a USB drive. Tools such as Rufus, balenaEtcher or GNOME Disks can be used for this purpose. Writing an image normally erases the USB drive, so copy any files you want to keep before beginning.</p>
+          <p>After writing is complete, safely eject the USB drive. If the computer does not recognize it as bootable, recreate the media and check the computer's firmware boot options.</p>
+
+          <h3>Booting from USB</h3>
+          <p>Connect the USB drive and restart the computer. Open the manufacturer's boot selection menu or firmware settings and choose the USB device. The key used to open this menu varies by manufacturer and model.</p>
+          <p>If the USB device is not listed, check the boot order, firmware mode and the release's boot requirements. Secure Boot compatibility depends on the bootloader and signing configuration provided by the specific CatyOS release; consult its release notes rather than assuming that Secure Boot must always be disabled.</p>
+
+          <h3>Installing CatyOS</h3>
+          <p>The installation procedure depends on the tools included in the particular CatyOS release. If the release provides a graphical installer, follow its on-screen instructions and carefully review disk selection, partitioning, user account and bootloader settings before confirming changes.</p>
+          <p>If the release does not provide a graphical installer, use the official release-specific installation instructions. Do not assume that a generic Arch Linux manual installation procedure is identical to the CatyOS installation process.</p>
+          <p>Partitioning and operating-system installation can permanently erase data. Back up important files and verify the target disk before confirming any destructive operation.</p>
+
+          <h3>After Installation</h3>
+          <p>When installation is complete, restart the computer and boot into the installed system. Remove the installation USB when appropriate. Once the desktop starts, check network connectivity, review system configuration and consult the package-management guidance before installing additional software.</p>
+        </section>
+
+        <section class="documentation-section" aria-labelledby="system-requirements">
+          <h2 id="system-requirements">3. System Requirements</h2>
+          <h3>Architecture</h3>
+          <p>CatyOS is distributed as an x86_64 Linux image. A compatible 64-bit processor and firmware capable of booting the release are required. Check the release notes for any additional architecture or hardware limitations.</p>
+
+          <h3>Memory and Storage</h3>
+          <p>Memory and storage needs depend on the release, installed applications and intended workload. KDE Plasma and modern desktop applications need sufficient memory to operate comfortably. Additional memory is useful when running many applications, development tools or virtual machines.</p>
+          <p>Ensure that the target storage device has enough capacity for the operating system, applications, updates and personal files. The project should publish tested minimum and recommended specifications before these are presented as official requirements.</p>
+
+          <h3>Graphics, Display and Networking</h3>
+          <p>CatyOS uses KDE Plasma and therefore requires graphics hardware and drivers compatible with the installed Linux kernel and graphics stack. Display support varies by hardware and driver. An internet connection is recommended for package downloads, system updates and online resources.</p>
+          <p>Official minimum CPU, RAM and storage requirements should be taken from the release-specific CatyOS documentation once published. Do not treat general recommendations as verified minimum specifications.</p>
+        </section>
+
+        <section class="documentation-section" aria-labelledby="plasma-desktop">
+          <h2 id="plasma-desktop">4. KDE Plasma Desktop</h2>
+          <h3>Introduction to Plasma</h3>
+          <p>KDE Plasma is the graphical desktop environment used by CatyOS. It provides a configurable workspace with panels, widgets, application launchers, window management and system settings. Plasma allows users to adapt the desktop's appearance and behaviour without changing the underlying distribution.</p>
+
+          <h3>Desktop Customization</h3>
+          <p>Use System Settings to explore the customization options available in the installed Plasma version. Common options include desktop themes, colours, fonts, icons, cursors, wallpapers and application styles. The exact options may vary with the release and installed components.</p>
+
+          <h3>Panels and Widgets</h3>
+          <p>Panels provide access to application launchers, pinned applications, system indicators and other desktop tools. Depending on the configuration, users can change panel position, size and behaviour. Widgets can be added to panels or the desktop to provide additional information and shortcuts.</p>
+
+          <h3>Windows and Workspaces</h3>
+          <p>Plasma includes window-management features for moving, resizing, minimizing and maximizing application windows. Virtual desktops and workspace features can help separate different activities. Keyboard shortcuts can be reviewed and customized through System Settings.</p>
+
+          <h3>Applications</h3>
+          <p>Applications provide tools for browsing the web, managing files, editing documents, communicating and developing software. The applications included with CatyOS depend on the release. Additional software can be installed through the configured package repositories.</p>
+        </section>
+
+        <section class="documentation-section" aria-labelledby="package-management">
+          <h2 id="package-management">5. Package Management</h2>
+          <h3>Understanding Pacman</h3>
+          <p>CatyOS follows the Arch Linux package-management ecosystem and uses pacman to install, update, search and remove software packages. Pacman maintains a local package database and resolves dependencies as part of package transactions.</p>
+
+          <h3>Updating the System</h3>
+          <p>A full system upgrade updates installed packages from the configured repositories. On Arch-based systems, partial upgrades are unsupported. For routine maintenance, synchronize package databases and upgrade the installed system together:</p>
+          <pre class="documentation-command"><code>sudo pacman -Syu</code></pre>
+          <p>Review the proposed transaction before confirming it and allow the operation to finish. Avoid interrupting package operations.</p>
+
+          <h3>Installing and Searching for Packages</h3>
+          <p>To install a package from a configured repository, use the package name with pacman:</p>
+          <pre class="documentation-command"><code>sudo pacman -S package-name</code></pre>
+          <p>To search repository package names and descriptions, use:</p>
+          <pre class="documentation-command"><code>pacman -Ss search-term</code></pre>
+          <p>Replace the example names with the actual package or search term. Review the package description and proposed dependencies before proceeding.</p>
+
+          <h3>Removing Packages</h3>
+          <p>To remove an installed package, use:</p>
+          <pre class="documentation-command"><code>sudo pacman -R package-name</code></pre>
+          <p>Pacman provides additional removal options for handling dependencies that are no longer required. Review the transaction carefully before confirming it, because removing a package may affect other software.</p>
+
+          <h3>Repositories and Community Packages</h3>
+          <p>Packages may be provided through configured official repositories and other sources. The Arch User Repository (AUR) is a community-maintained collection of build instructions; it is not an official binary repository. Review build files and package sources before using third-party software, and do not install packages whose purpose or origin you do not understand.</p>
+        </section>
+
+        <section class="documentation-section" aria-labelledby="system-configuration">
+          <h2 id="system-configuration">6. System Configuration</h2>
+          <h3>System Settings</h3>
+          <p>KDE Plasma's System Settings application provides a graphical way to configure desktop and supported system preferences. Depending on the installed components, settings may cover appearance, displays, input devices, network connections, notifications, shortcuts and other features.</p>
+
+          <h3>User Accounts and Permissions</h3>
+          <p>Linux supports multiple user accounts, each with its own home directory, files and preferences. Use a standard account for everyday activities and administrative privileges only when an operation requires them. Keep passwords private and use strong authentication credentials.</p>
+
+          <h3>Network Configuration</h3>
+          <p>Network connections can be managed through the Plasma network interface when the required network-management components are installed. Users can configure supported wired and wireless connections. If a connection fails, check that the network adapter is detected, enabled and configured with the correct credentials.</p>
+
+          <h3>Managing Services</h3>
+          <p>System services are background processes that provide operating-system functionality. CatyOS uses systemd for service and system management. To list services that systemd reports as failed, run:</p>
+          <pre class="documentation-command"><code>systemctl --failed</code></pre>
+          <p>To inspect a particular service, use:</p>
+          <pre class="documentation-command"><code>systemctl status service-name</code></pre>
+          <p>Replace service-name with the actual unit name. Do not disable or modify services unless you understand their purpose and the consequences.</p>
+
+          <h3>Using the Terminal</h3>
+          <p>The terminal provides direct access to command-line utilities and system tools. Package management, service inspection and many diagnostic tasks can be performed from the terminal. Commands that change system-wide settings commonly require administrative privileges through sudo.</p>
+          <p>Read commands before running them, particularly commands that modify partitions, system files, boot settings or package configurations. When troubleshooting, preserve the exact error output because it can help identify the cause.</p>
+        </section>
+
+        <section class="documentation-section" aria-labelledby="system-maintenance">
+          <h2 id="system-maintenance">7. System Maintenance</h2>
+          <h3>Keeping the System Updated</h3>
+          <p>Regular complete system upgrades provide package improvements, bug fixes and security updates available through configured repositories. Review update information and back up important data before major changes. Avoid interrupting package transactions.</p>
+
+          <h3>Managing the Package Cache</h3>
+          <p>Pacman stores downloaded package archives in a local cache. Over time, these files can use additional storage. The paccache utility, when installed, can remove older cached versions while retaining a chosen number of recent versions. For example, the following command retains three versions:</p>
+          <pre class="documentation-command"><code>sudo paccache -r -k 3</code></pre>
+          <p>Check that paccache is installed before using it. Retaining cached packages can be useful for recovery or downgrading, so choose a cleanup policy appropriate to your needs.</p>
+
+          <h3>Reviewing Services and Logs</h3>
+          <p>Failed services may indicate configuration errors, unavailable hardware or software problems. Inspect failed services with systemctl --failed, then review the status and logs of the affected unit.</p>
+          <p>To view messages from the current boot, run:</p>
+          <pre class="documentation-command"><code>journalctl -b</code></pre>
+          <p>Logs can contain useful diagnostic details. When sharing logs publicly, review them for private information such as usernames, network details or other sensitive data.</p>
+
+          <h3>Backups</h3>
+          <p>Backups protect personal files and configuration data from accidental deletion, hardware failure and software problems. Keep important documents, photographs and project files in a separate location, such as an external drive or trusted backup service.</p>
+          <p>Consider backing up important configuration files and testing the recovery process periodically. A backup is only useful if the data can be restored.</p>
+        </section>
+
+        <section class="documentation-section" aria-labelledby="troubleshooting">
+          <h2 id="troubleshooting">8. Troubleshooting</h2>
+          <h3>The Computer Does Not Boot from USB</h3>
+          <p>Confirm that the ISO was written successfully and that the USB device appears in the firmware boot menu. Try another USB port and, if necessary, recreate the bootable media. Check the boot mode and Secure Boot requirements documented for the particular CatyOS release.</p>
+
+          <h3>No Network Connection</h3>
+          <p>Check whether the network adapter is detected and enabled. For wireless connections, confirm that Wi-Fi is enabled and the correct network credentials are being used. For wired connections, inspect the cable, router and network interface. If the problem persists, collect network-related diagnostic information before changing system configuration.</p>
+
+          <h3>Package Installation Fails</h3>
+          <p>Package operations can fail because of network problems, unavailable mirrors, dependency conflicts or interrupted transactions. Check connectivity and attempt a complete system upgrade with sudo pacman -Syu. Read the error message carefully. Do not force installation or remove dependencies without understanding the consequences.</p>
+
+          <h3>Display Problems</h3>
+          <p>Display problems may be related to graphics drivers, unsupported resolutions, display configuration or hardware compatibility. Check whether the monitor is detected and review display settings in KDE Plasma. If the problem continues, collect relevant graphics and system information before seeking support.</p>
+
+          <h3>An Application Does Not Start</h3>
+          <p>Try launching the application from a terminal so that error messages are visible. Check whether the application is installed correctly and whether its dependencies are available. Record the exact error output and the application version when reporting the problem.</p>
+
+          <h3>The System Becomes Unresponsive</h3>
+          <p>If the desktop stops responding, wait briefly to see whether an application is temporarily busy. If possible, switch to another terminal session and inspect system resource usage. Avoid repeated forced shutdowns. If the computer remains completely unresponsive, a controlled restart may be necessary.</p>
+        </section>
+
+        <section class="documentation-section" aria-labelledby="frequently-asked-questions">
+          <h2 id="frequently-asked-questions">9. Frequently Asked Questions</h2>
+          <h3>What is CatyOS?</h3>
+          <p>CatyOS is an open-source Linux distribution based on Arch Linux and using KDE Plasma as its desktop environment.</p>
+
+          <h3>Is CatyOS based on Arch Linux?</h3>
+          <p>Yes. CatyOS uses the Arch Linux ecosystem and its package-management approach.</p>
+
+          <h3>Which desktop environment does CatyOS use?</h3>
+          <p>CatyOS uses KDE Plasma.</p>
+
+          <h3>Which package manager does CatyOS use?</h3>
+          <p>CatyOS uses pacman, the package manager from the Arch Linux ecosystem.</p>
+
+          <h3>Can I customize the desktop?</h3>
+          <p>Yes. KDE Plasma supports customization of panels, widgets, themes, icons, wallpapers, fonts and other desktop components.</p>
+
+          <h3>How do I update CatyOS?</h3>
+          <p>Use the terminal to perform a complete system upgrade with sudo pacman -Syu. Review the proposed changes before confirming the transaction.</p>
+
+          <h3>Where can I report a bug?</h3>
+          <p>Use the issue tracker of the CatyOS repository related to the affected component. Include a clear description, steps to reproduce the problem and relevant system information.</p>
+
+          <h3>Where can I contribute?</h3>
+          <p>Visit the CatyOS <a href="contribute.html">Contribute page</a> to explore project repositories, contribution guidelines and ways to participate.</p>
+        </section>
+
+        <section class="documentation-section" aria-labelledby="additional-resources">
+          <h2 id="additional-resources">10. Additional Resources</h2>
+          <p><a href="https://wiki.archlinux.org/">ArchWiki</a> provides detailed information about Arch Linux installation, package management, configuration and maintenance. It is a useful reference for understanding the underlying system, but CatyOS-specific release instructions should take precedence when they differ.</p>
+          <p><a href="https://docs.kde.org/">KDE's official documentation</a> provides information about Plasma, desktop customization and KDE applications. Consult the documentation matching the version installed on your system.</p>
+          <p>The <a href="https://github.com/CatyOS">CatyOS GitHub organization</a> contains the project's public repositories, source code, website, artwork and issue trackers. Use the relevant repository to follow development, report problems or contribute improvements.</p>
+        </section>
+
+        <section class="documentation-section" aria-labelledby="final-note">
+          <h2 id="final-note">Final Note</h2>
+          <p>CatyOS is an evolving open-source project. Its features, packages and installation procedures may change as development continues. This documentation should be reviewed and updated alongside each release. For release-dependent behaviour, always consult the relevant release notes and official project repositories.</p>
+        </section>
+      </div>
     </div>
   </main>
   <footer class="site-footer">

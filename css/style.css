@@ -351,6 +351,82 @@ h3 {
   padding-block: 112px;
 }
 
+.documentation-main {
+  padding-block: clamp(56px, 8vw, 88px);
+}
+
+.documentation-main > .container > h1 {
+  margin-bottom: 0;
+  font-size: clamp(42px, 5.4vw, 64px);
+  line-height: 1.08;
+}
+
+.documentation-main .eyebrow {
+  margin-bottom: 14px;
+}
+
+.documentation-content {
+  max-width: 860px;
+  margin-top: 42px;
+}
+
+.documentation-section + .documentation-section {
+  margin-top: 42px;
+}
+
+.documentation-section h2 {
+  margin-bottom: 16px;
+  font-size: clamp(26px, 3vw, 34px);
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+
+.documentation-section h3 {
+  margin: 27px 0 8px;
+  font-size: 19px;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+
+.documentation-section p {
+  margin-bottom: 14px;
+  color: #d3d1d8;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.documentation-section p:last-child {
+  margin-bottom: 0;
+}
+
+.documentation-content a {
+  color: #3daee9;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.documentation-content a:hover {
+  color: #7fcaff;
+}
+
+.documentation-command {
+  max-width: 100%;
+  margin: 4px 0 16px;
+  padding: 11px 14px;
+  overflow-x: auto;
+  border-left: 2px solid #3daee9;
+  background: var(--color-footer);
+  color: var(--color-white);
+  line-height: 1.55;
+}
+
+.documentation-command code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 14px;
+  white-space: pre;
+}
+
 .intro-layout {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -1045,6 +1121,26 @@ h3 {
 
   .section-space {
     padding-block: 76px;
+  }
+
+  .documentation-main {
+    padding-block: 52px 68px;
+  }
+
+  .documentation-main > .container > h1 {
+    font-size: clamp(38px, 11vw, 48px);
+  }
+
+  .documentation-content {
+    margin-top: 32px;
+  }
+
+  .documentation-section + .documentation-section {
+    margin-top: 34px;
+  }
+
+  .documentation-section h3 {
+    margin-top: 22px;
   }
 
   .contribute-main.section-space {
