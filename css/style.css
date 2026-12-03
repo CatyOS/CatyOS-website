@@ -320,20 +320,14 @@ h3 {
   width: 100%;
   max-width: 1180px;
   align-self: center;
-  margin: 60px 0 0;
-  aspect-ratio: 16 / 10;
-}
-
-.desktop-figure .hero-desktop-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  margin: 60px auto 0;
 }
 
 .hero-desktop-image {
   display: block;
   width: 100%;
   height: auto;
+  box-sizing: border-box;
   border: 1px solid var(--color-border);
   border-radius: 12px;
   box-shadow: 0 18px 48px rgb(0 0 0 / 18%);
