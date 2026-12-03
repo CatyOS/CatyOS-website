@@ -344,6 +344,14 @@ h3 {
   padding-block: 112px;
 }
 
+.changelog-main.section-space {
+  padding-block: 88px 112px;
+}
+
+.changelog-main h1 {
+  margin-bottom: 0;
+}
+
 .documentation-main {
   padding-block: clamp(56px, 8vw, 88px);
 }
@@ -1117,6 +1125,10 @@ h3 {
 
   .section-space {
     padding-block: 76px;
+  }
+
+  .changelog-main.section-space {
+    padding-block: 56px 76px;
   }
 
   .documentation-main {
