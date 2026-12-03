@@ -186,14 +186,13 @@ button:focus-visible {
 }
 
 .hero {
-  height: clamp(980px, calc(100vh - 75px), 1050px);
-  overflow: hidden;
+  height: auto;
   color: var(--color-white);
 }
 
 .hero-inner {
   display: flex;
-  height: 100%;
+  height: auto;
   align-items: flex-start;
   flex-direction: column;
   padding-block: 64px 0;
