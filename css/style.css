@@ -411,6 +411,25 @@ h3 {
   color: #7fcaff;
 }
 
+.about-try-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 12px 18px;
+  margin-bottom: 16px;
+}
+
+.about-try-heading h2 {
+  margin-bottom: 0;
+}
+
+.about-try-heading .button {
+  flex: 0 0 auto;
+  color: var(--color-hero);
+  text-decoration: none;
+}
+
 .documentation-command {
   max-width: 100%;
   margin: 4px 0 16px;
@@ -1141,6 +1160,20 @@ h3 {
 
   .documentation-content {
     margin-top: 32px;
+  }
+
+  .about-try-heading {
+    gap: 8px;
+  }
+
+  .about-try-heading h2 {
+    font-size: clamp(22px, 6.4vw, 27px);
+  }
+
+  .about-try-heading .button {
+    min-height: 44px;
+    padding-inline: 12px;
+    font-size: 13px;
   }
 
   .documentation-section + .documentation-section {
