@@ -129,21 +129,24 @@ button:focus-visible {
 .header-brand {
   display: inline-flex;
   align-items: center;
-  height: 44px;
-  overflow: hidden;
+  height: 48px;
+}
+
+.header-brand {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
 }
 
 .header-brand .brand-mark {
-  width: 180px;
+  width: 96px;
   height: auto;
-  margin-left: -18px;
 }
 
 .site-nav {
   display: flex;
   align-items: center;
-  gap: clamp(18px, 2.4vw, 34px);
-  margin-left: auto;
+  gap: 24px;
 }
 
 .site-nav a,
@@ -153,16 +156,6 @@ button:focus-visible {
   font-size: 14px;
   font-weight: var(--font-weight-regular);
   transition: color 140ms ease;
-}
-
-.site-nav a:hover,
-.header-github:hover,
-.footer-nav a:hover {
-  color: var(--color-violet);
-}
-
-.site-nav a[aria-current="page"] {
-  color: var(--color-white);
 }
 
 .header-github {
@@ -831,13 +824,11 @@ h3 {
   display: inline-flex;
   align-items: center;
   height: 44px;
-  overflow: hidden;
 }
 
 .footer-brand .brand-mark {
-  width: 180px;
+  width: 80px;
   height: auto;
-  margin-left: -18px;
 }
 
 .footer-nav {
