@@ -119,11 +119,24 @@ button:focus-visible {
 
 .brand-mark {
   display: block;
-  width: 44px;
-  height: 44px;
+  width: 160px;
+  height: 160px;
   flex: 0 0 auto;
   mix-blend-mode: screen;
   object-fit: contain;
+}
+
+.header-brand {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  overflow: hidden;
+}
+
+.header-brand .brand-mark {
+  width: 180px;
+  height: auto;
+  margin-left: -18px;
 }
 
 .site-nav {
@@ -802,19 +815,21 @@ h3 {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 26px;
-  padding-block: 38px;
+  gap: 12px;
+  padding-block: 12px;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  overflow: hidden;
 }
 
 .footer-brand .brand-mark {
-  width: 40px;
-  height: 40px;
-}
-
-.footer-tagline {
-  margin: 0;
-  color: var(--color-text-secondary);
-  font-size: 13px;
+  width: 180px;
+  height: auto;
+  margin-left: -18px;
 }
 
 .footer-nav {
@@ -1023,8 +1038,8 @@ h3 {
   }
 
   .brand-mark {
-    width: 40px;
-    height: 40px;
+    width: 112px;
+    height: 112px;
   }
 
   .menu-toggle {
@@ -1092,7 +1107,7 @@ h3 {
 
   .hero-inner {
     height: auto;
-    padding-block: 48px 32px;
+    padding-block: 8px 32px;
   }
 
   .hero-copy {
@@ -1269,13 +1284,8 @@ h3 {
 
   .footer-main {
     grid-template-columns: 1fr auto;
-    gap: 10px 20px;
-    padding-block: 30px;
-  }
-
-  .footer-tagline {
-    grid-column: 1 / -1;
-    grid-row: 2;
+    gap: 8px 12px;
+    padding-block: 16px;
   }
 
   .footer-nav {
