@@ -16,6 +16,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CatyOS">
   <meta property="og:image" content="https://catyos.github.io/CatyOS-website/assets/screenshots/hero_img.jpeg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/main.js" defer></script>
 </head>
@@ -121,14 +122,31 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-main">
-        <a class="brand footer-brand" href="../index.html" aria-label="CatyOS home"><img class="brand-mark" src="https://catyos.github.io/catyos-artworks/branding/logos/website/for_website_logo.svg" alt="" aria-hidden="true" width="96" height="26"></a>
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="download.html">Download</a><a href="artworks.html" aria-current="page">Artworks</a><a href="about.html">About</a>
-          <a href="documentation.html">Documentation</a><a href="changelog.html">Changelog</a><a href="community.html">Community</a>
-          <a href="contribute.html">Contribute</a><a href="https://github.com/CatyOS" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <div class="footer-about">
+          <a class="brand footer-brand" href="../index.html" aria-label="CatyOS home"><img class="brand-mark" src="https://catyos.github.io/catyos-artworks/branding/logos/website/for_website_logo.svg" alt="" aria-hidden="true" width="96" height="26"></a>
+          <p class="footer-tagline">A customizable Linux desktop built on Arch Linux and KDE Plasma.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Quick links">
+          <h2 class="footer-heading">Quick Links</h2>
+          <div class="footer-nav-links">
+            <a href="../index.html">Home</a><a href="download.html">Download</a>
+            <a href="artworks.html">Artworks</a><a href="about.html">About</a>
+            <a href="documentation.html">Documentation</a><a href="changelog.html">Changelog</a>
+            <a href="community.html">Community</a><a href="contribute.html">Contribute</a>
+          </div>
         </nav>
+        <section class="footer-social-section" aria-labelledby="footer-social-heading">
+          <h2 class="footer-heading" id="footer-social-heading">Follow CatyOS</h2>
+          <p class="footer-tagline">Connect with the community and follow project updates.</p>
+          <div class="footer-socials" aria-label="Social media">
+            <a href="https://github.com/CatyOS" target="_blank" rel="noopener noreferrer" aria-label="CatyOS on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+            <a href="https://gitlab.com/CatyOS" target="_blank" rel="noopener noreferrer" aria-label="CatyOS on GitLab"><i class="fa-brands fa-gitlab" aria-hidden="true"></i></a>
+            <a href="https://reddit.com/r/CatyOS" target="_blank" rel="noopener noreferrer" aria-label="CatyOS on Reddit"><i class="fa-brands fa-reddit-alien" aria-hidden="true"></i></a>
+            <a href="https://discord.gg/catyos" target="_blank" rel="noopener noreferrer" aria-label="CatyOS on Discord"><i class="fa-brands fa-discord" aria-hidden="true"></i></a>
+          </div>
+        </section>
       </div>
-      <div class="footer-bottom"><span>© 2026 CatyOS contributors</span><span>Made with the community.</span></div>
+      <div class="footer-bottom"><span>© 2026 CatyOS contributors</span><span>Built by <a class="developer-link" href="https://github.com/AlisonPinto" target="_blank" rel="noopener noreferrer">Alison Pinto</a> and <a class="developer-link" href="https://github.com/PrafulCodes" target="_blank" rel="noopener noreferrer">Praful Mohite</a></span></div>
     </div>
   </footer>
 </body>
