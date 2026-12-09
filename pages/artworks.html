@@ -3,21 +3,242 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="View CatyOS desktop screenshots and browse wallpapers from the CatyOS artwork collection.">
-  <meta name="theme-color" content="#202023">
+  <meta name="description" content="Explore and download official CatyOS wallpapers, logos and desktop screenshots.">
+  <meta name="theme-color" content="#111113">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32x32.png">
-  <link rel="apple-touch-icon" href="https://catyos.github.io/catyos-artworks/branding/logos/favicon/favicon_io/apple-touch-icon.png">
-  <title>CatyOS Desktop Screenshots and Wallpapers</title>
+  <title>CatyOS Artworks</title>
   <link rel="canonical" href="https://catyos.github.io/CatyOS-website/pages/artworks.html">
-  <meta property="og:title" content="CatyOS Desktop Screenshots and Wallpapers">
-  <meta property="og:description" content="View CatyOS desktop screenshots and browse wallpapers from the CatyOS artwork collection.">
-  <meta property="og:url" content="https://catyos.github.io/CatyOS-website/pages/artworks.html">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="CatyOS">
-  <meta property="og:image" content="https://catyos.github.io/CatyOS-website/assets/screenshots/hero_img.jpeg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .artworks-main {
+      padding-block: 76px 112px;
+      background: #111113;
+    }
+
+    .artworks-heading {
+      margin-bottom: 68px;
+    }
+
+    .artworks-heading h1 {
+      margin-bottom: 14px;
+      font-size: clamp(42px, 6vw, 64px);
+      letter-spacing: -0.055em;
+    }
+
+    .artworks-heading p {
+      max-width: 680px;
+      margin: 0 0 24px;
+      color: #bdb5c9;
+      font-size: 18px;
+    }
+
+    .artworks-heading .button {
+      min-height: 44px;
+    }
+
+    .artwork-section {
+      margin-top: 72px;
+    }
+
+    .artwork-section:first-child {
+      margin-top: 0;
+    }
+
+    .artwork-section h2 {
+      margin-bottom: 18px;
+      font-size: clamp(28px, 3.4vw, 38px);
+      letter-spacing: -0.04em;
+    }
+
+    .artwork-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .logo-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .artwork-card {
+      min-width: 0;
+    }
+
+    .artwork-preview,
+    .artwork-preview img,
+    .logo-preview {
+      display: block;
+      width: 100%;
+    }
+
+    .artwork-preview {
+      overflow: hidden;
+      padding: 0;
+      border: 1px solid rgb(255 255 255 / 10%);
+      border-radius: 10px;
+      background: #18181b;
+      cursor: zoom-in;
+    }
+
+    .artwork-preview img {
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .logo-preview {
+      display: grid;
+      aspect-ratio: 16 / 9;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgb(255 255 255 / 10%);
+      border-radius: 10px;
+    }
+
+    .logo-preview.is-dark {
+      background: #111113;
+    }
+
+    .logo-preview.is-light {
+      background: #f4f4f5;
+    }
+
+    .logo-preview img {
+      width: 84%;
+      height: 84%;
+      object-fit: contain;
+    }
+
+    .artwork-caption {
+      display: flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+    }
+
+    .artwork-caption span {
+      min-width: 0;
+      color: #ececef;
+      font-size: 13px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .artwork-caption a {
+      display: inline-grid;
+      width: 32px;
+      height: 32px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid #45414a;
+      border-radius: 6px;
+      color: #ececef;
+    }
+
+    .artwork-caption a:hover {
+      background: #343139;
+    }
+
+    .artwork-status {
+      margin: 24px 0;
+      color: #bdb5c9;
+    }
+
+    .artwork-lightbox {
+      width: min(1120px, calc(100vw - 32px));
+      max-width: none;
+      max-height: calc(100vh - 32px);
+      padding: 16px;
+      border: 1px solid #45414a;
+      border-radius: 10px;
+      background: #18181b;
+      color: #f5f3f7;
+    }
+
+    .artwork-lightbox::backdrop {
+      background: rgb(0 0 0 / 88%);
+    }
+
+    .lightbox-toolbar,
+    .lightbox-navigation {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lightbox-toolbar p {
+      margin: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .lightbox-toolbar button,
+    .lightbox-navigation button {
+      min-height: 36px;
+      border: 1px solid #45414a;
+      border-radius: 6px;
+      background: #343139;
+      color: #f5f3f7;
+      cursor: pointer;
+    }
+
+    .lightbox-toolbar button {
+      padding-inline: 12px;
+    }
+
+    .lightbox-navigation button {
+      width: 36px;
+      margin-top: 12px;
+    }
+
+    .lightbox-image {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100vh - 150px);
+      margin: 14px auto 0;
+      object-fit: contain;
+    }
+
+    @media (max-width: 900px) {
+      .artwork-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .logo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .artworks-main {
+        padding-block: 56px 76px;
+      }
+
+      .artworks-heading {
+        margin-bottom: 52px;
+      }
+
+      .artworks-heading p {
+        font-size: 16px;
+      }
+
+      .artwork-section {
+        margin-top: 52px;
+      }
+
+      .artwork-grid,
+      .logo-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+    }
+  </style>
   <script src="../js/main.js" defer></script>
 </head>
 <body>
@@ -34,91 +255,39 @@
         <a href="community.html">Community</a><a href="contribute.html">Contribute</a>
       </nav>
       <a class="header-github" href="https://github.com/CatyOS" target="_blank" rel="noopener noreferrer">
-        <svg class="github-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2.16c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.2-3.1-.12-.3-.52-1.47.12-3.06 0 0 .98-.31 3.2 1.18a11.1 11.1 0 0 1 5.82 0c2.22-1.5 3.2-1.18 3.2-1.18.64 1.59.24 2.76.12 3.05.75.82 1.2 1.85 1.2 3.1 0 4.44-2.7 5.41-5.27 5.7.42.37.78 1.09.78 2.2v3.27c0 .31.2.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
-        </svg>
+        <svg class="github-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2.16c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.2-3.1-.12-.3-.52-1.47.12-3.06 0 0 .98-.31 3.2 1.18a11.1 11.1 0 0 1 5.82 0c2.22-1.5 3.2-1.18 3.2-1.18.64 1.59.24 2.76.12 3.05.75.82 1.2 1.85 1.2 3.1 0 4.44-2.7 5.41-5.27 5.7.42.37.78 1.09.78 2.2v3.27c0 .31.2.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
         GitHub <span aria-hidden="true">↗</span>
       </a>
     </div>
   </header>
-  <main id="main-content" class="section-space">
+
+  <main id="main-content" class="artworks-main">
     <div class="container">
-      <h1 class="page-heading">CatyOS Artworks</h1>
-      <figure class="desktop-figure">
-        <img class="hero-desktop-image" src="../assets/screenshots/hero_img.jpeg" alt="CatyOS desktop with a file manager, system monitor, and terminal open" width="1080" height="675" decoding="async">
-      </figure>
-      <section class="gallery-block" aria-labelledby="wallpapers-heading">
-        <div class="gallery-heading">
-          <div>
-            <h2 id="wallpapers-heading">Wallpapers</h2>
-          </div>
-          <a class="button button-secondary" href="../assets/catyos-wallpapers.zip" download>Download All Wallpapers</a>
-        </div>
-        <div class="screenshot-gallery">
-          <figure class="screenshot-item">
-            <a href="https://catyos.github.io/catyos-artworks/wallpapers/website/1-1920.webp">
-              <img class="wallpaper-image" src="https://catyos.github.io/catyos-artworks/wallpapers/website/1-960.webp" srcset="https://catyos.github.io/catyos-artworks/wallpapers/website/1-480.webp 480w, https://catyos.github.io/catyos-artworks/wallpapers/website/1-960.webp 960w, https://catyos.github.io/catyos-artworks/wallpapers/website/1-1920.webp 1920w" sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 1264px) calc((100vw - 92px) / 2), 586px" alt="CatyOS desktop wallpaper 1" width="960" height="540" loading="lazy" decoding="async">
-            </a>
-            <figcaption>Wallpaper 1</figcaption>
-          </figure>
-          <figure class="screenshot-item">
-            <a href="https://catyos.github.io/catyos-artworks/wallpapers/website/2-1920.webp">
-              <img class="wallpaper-image" src="https://catyos.github.io/catyos-artworks/wallpapers/website/2-960.webp" srcset="https://catyos.github.io/catyos-artworks/wallpapers/website/2-480.webp 480w, https://catyos.github.io/catyos-artworks/wallpapers/website/2-960.webp 960w, https://catyos.github.io/catyos-artworks/wallpapers/website/2-1920.webp 1920w" sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 1264px) calc((100vw - 92px) / 2), 586px" alt="CatyOS desktop wallpaper 2" width="960" height="540" loading="lazy" decoding="async">
-            </a>
-            <figcaption>Wallpaper 2</figcaption>
-          </figure>
-          <figure class="screenshot-item">
-            <a href="https://catyos.github.io/catyos-artworks/wallpapers/website/3-1920.webp">
-              <img class="wallpaper-image" src="https://catyos.github.io/catyos-artworks/wallpapers/website/3-960.webp" srcset="https://catyos.github.io/catyos-artworks/wallpapers/website/3-480.webp 480w, https://catyos.github.io/catyos-artworks/wallpapers/website/3-960.webp 960w, https://catyos.github.io/catyos-artworks/wallpapers/website/3-1920.webp 1920w" sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 1264px) calc((100vw - 92px) / 2), 586px" alt="CatyOS desktop wallpaper 3" width="960" height="540" loading="lazy" decoding="async">
-            </a>
-            <figcaption>Wallpaper 3</figcaption>
-          </figure>
-          <figure class="screenshot-item">
-            <a href="https://catyos.github.io/catyos-artworks/wallpapers/website/4-1920.webp">
-              <img class="wallpaper-image" src="https://catyos.github.io/catyos-artworks/wallpapers/website/4-960.webp" srcset="https://catyos.github.io/catyos-artworks/wallpapers/website/4-480.webp 480w, https://catyos.github.io/catyos-artworks/wallpapers/website/4-960.webp 960w, https://catyos.github.io/catyos-artworks/wallpapers/website/4-1920.webp 1920w" sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 1264px) calc((100vw - 92px) / 2), 586px" alt="CatyOS desktop wallpaper 4" width="960" height="540" loading="lazy" decoding="async">
-            </a>
-            <figcaption>Wallpaper 4</figcaption>
-          </figure>
-          <figure class="screenshot-item">
-            <a href="https://catyos.github.io/catyos-artworks/wallpapers/website/5-1920.webp">
-              <img class="wallpaper-image" src="https://catyos.github.io/catyos-artworks/wallpapers/website/5-960.webp" srcset="https://catyos.github.io/catyos-artworks/wallpapers/website/5-480.webp 480w, https://catyos.github.io/catyos-artworks/wallpapers/website/5-960.webp 960w, https://catyos.github.io/catyos-artworks/wallpapers/website/5-1920.webp 1920w" sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 1264px) calc((100vw - 92px) / 2), 586px" alt="CatyOS desktop wallpaper 5" width="960" height="540" loading="lazy" decoding="async">
-            </a>
-            <figcaption>Wallpaper 5</figcaption>
-          </figure>
-          <figure class="screenshot-item">
-            <a href="https://catyos.github.io/catyos-artworks/wallpapers/website/6-1920.webp">
-              <img class="wallpaper-image" src="https://catyos.github.io/catyos-artworks/wallpapers/website/6-960.webp" srcset="https://catyos.github.io/catyos-artworks/wallpapers/website/6-480.webp 480w, https://catyos.github.io/catyos-artworks/wallpapers/website/6-960.webp 960w, https://catyos.github.io/catyos-artworks/wallpapers/website/6-1920.webp 1920w" sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 1264px) calc((100vw - 92px) / 2), 586px" alt="CatyOS desktop wallpaper 6" width="960" height="540" loading="lazy" decoding="async">
-            </a>
-            <figcaption>Wallpaper 6</figcaption>
-          </figure>
-          <figure class="screenshot-item">
-            <a href="https://catyos.github.io/catyos-artworks/wallpapers/website/7-1920.webp">
-              <img class="wallpaper-image" src="https://catyos.github.io/catyos-artworks/wallpapers/website/7-960.webp" srcset="https://catyos.github.io/catyos-artworks/wallpapers/website/7-480.webp 480w, https://catyos.github.io/catyos-artworks/wallpapers/website/7-960.webp 960w, https://catyos.github.io/catyos-artworks/wallpapers/website/7-1920.webp 1920w" sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 1264px) calc((100vw - 92px) / 2), 586px" alt="CatyOS desktop wallpaper 7" width="960" height="540" loading="lazy" decoding="async">
-            </a>
-            <figcaption>Wallpaper 7</figcaption>
-          </figure>
-          <figure class="screenshot-item">
-            <a href="https://catyos.github.io/catyos-artworks/wallpapers/website/8-1920.webp">
-              <img class="wallpaper-image" src="https://catyos.github.io/catyos-artworks/wallpapers/website/8-960.webp" srcset="https://catyos.github.io/catyos-artworks/wallpapers/website/8-480.webp 480w, https://catyos.github.io/catyos-artworks/wallpapers/website/8-960.webp 960w, https://catyos.github.io/catyos-artworks/wallpapers/website/8-1920.webp 1920w" sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 1264px) calc((100vw - 92px) / 2), 586px" alt="CatyOS desktop wallpaper 8" width="960" height="540" loading="lazy" decoding="async">
-            </a>
-            <figcaption>Wallpaper 8</figcaption>
-          </figure>
-          <figure class="screenshot-item">
-            <a href="https://catyos.github.io/catyos-artworks/wallpapers/website/9-1920.webp">
-              <img class="wallpaper-image" src="https://catyos.github.io/catyos-artworks/wallpapers/website/9-960.webp" srcset="https://catyos.github.io/catyos-artworks/wallpapers/website/9-480.webp 480w, https://catyos.github.io/catyos-artworks/wallpapers/website/9-960.webp 960w, https://catyos.github.io/catyos-artworks/wallpapers/website/9-1920.webp 1920w" sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 1264px) calc((100vw - 92px) / 2), 586px" alt="CatyOS desktop wallpaper 9" width="960" height="540" loading="lazy" decoding="async">
-            </a>
-            <figcaption>Wallpaper 9</figcaption>
-          </figure>
-          <figure class="screenshot-item">
-            <a href="https://catyos.github.io/catyos-artworks/wallpapers/website/10-1920.webp">
-              <img class="wallpaper-image" src="https://catyos.github.io/catyos-artworks/wallpapers/website/10-960.webp" srcset="https://catyos.github.io/catyos-artworks/wallpapers/website/10-480.webp 480w, https://catyos.github.io/catyos-artworks/wallpapers/website/10-960.webp 960w, https://catyos.github.io/catyos-artworks/wallpapers/website/10-1920.webp 1920w" sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 1264px) calc((100vw - 92px) / 2), 586px" alt="CatyOS desktop wallpaper 10" width="960" height="540" loading="lazy" decoding="async">
-            </a>
-            <figcaption>Wallpaper 10</figcaption>
-          </figure>
-        </div>
-      </section>
+      <header class="artworks-heading">
+        <h1>CatyOS Artworks</h1>
+        <p>Explore and download official CatyOS wallpapers, logos and desktop screenshots.</p>
+        <a class="button button-secondary" href="https://github.com/CatyOS/catyos-artworks" target="_blank" rel="noopener noreferrer">View Artwork Repository <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <div id="artwork-loading" class="artwork-status" role="status">Loading artwork…</div>
+      <div id="wallpapers" hidden></div>
+      <div id="logos" hidden></div>
+      <div id="screenshots" hidden></div>
     </div>
+
+    <dialog class="artwork-lightbox" aria-label="Artwork preview">
+      <div class="lightbox-toolbar">
+        <p class="lightbox-title"></p>
+        <button class="lightbox-download" type="button">Download</button>
+      </div>
+      <img class="lightbox-image" alt="">
+      <div class="lightbox-navigation">
+        <button class="lightbox-prev" type="button" aria-label="Previous image">‹</button>
+        <button class="lightbox-next" type="button" aria-label="Next image">›</button>
+      </div>
+    </dialog>
   </main>
+
   <footer class="site-footer">
     <div class="container">
       <div class="footer-main">
@@ -149,5 +318,151 @@
       <div class="footer-bottom"><span>© 2026 CatyOS contributors</span><span>Built by <a class="developer-link" href="https://github.com/AlisonPinto" target="_blank" rel="noopener noreferrer">Alison Pinto</a> and <a class="developer-link" href="https://github.com/PrafulCodes" target="_blank" rel="noopener noreferrer">Praful Mohite</a></span></div>
     </div>
   </footer>
+
+  <script>
+    const treeUrl = "https://api.github.com/repos/CatyOS/catyos-artworks/git/trees/main?recursive=1";
+    const rawUrl = "https://raw.githubusercontent.com/CatyOS/catyos-artworks/main/";
+    const imagePattern = /\.(png|jpe?g|webp|svg)$/i;
+    const dialog = document.querySelector(".artwork-lightbox");
+    let lightboxItems = [];
+    let lightboxIndex = 0;
+
+    function titleFromPath(path) {
+      return path.split("/").pop().replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").replace(/\b\w/g, letter => letter.toUpperCase());
+    }
+
+    function assetUrl(path) {
+      return rawUrl + path.split("/").map(encodeURIComponent).join("/");
+    }
+
+    function downloadLink(asset) {
+      const link = document.createElement("a");
+      link.href = asset.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.setAttribute("aria-label", `Download ${asset.label}`);
+      link.innerHTML = '<i class="fa-solid fa-download" aria-hidden="true"></i>';
+      return link;
+    }
+
+    function createCard(asset, index, items, logo = false) {
+      const card = document.createElement("article");
+      card.className = "artwork-card";
+
+      if (logo) {
+        const preview = document.createElement("div");
+        preview.className = `logo-preview ${asset.path.includes("/main/") || asset.path.includes("/iso/") ? "is-dark" : "is-light"}`;
+        const image = document.createElement("img");
+        image.src = asset.url;
+        image.alt = asset.label;
+        image.loading = "lazy";
+        preview.append(image);
+        card.append(preview);
+      } else {
+        const preview = document.createElement("button");
+        preview.type = "button";
+        preview.className = "artwork-preview";
+        preview.setAttribute("aria-label", `View ${asset.label}`);
+        preview.addEventListener("click", () => openLightbox(items, index));
+        const image = document.createElement("img");
+        image.src = asset.url;
+        image.alt = asset.label;
+        image.loading = "lazy";
+        preview.append(image);
+        card.append(preview);
+      }
+
+      const caption = document.createElement("div");
+      caption.className = "artwork-caption";
+      const label = document.createElement("span");
+      label.textContent = asset.label;
+      caption.append(label, downloadLink(asset));
+      card.append(caption);
+      return card;
+    }
+
+    function renderSection(containerId, title, assets, logo = false) {
+      if (!assets.length) return;
+      const container = document.getElementById(containerId);
+      container.hidden = false;
+      container.className = "artwork-section";
+
+      const heading = document.createElement("h2");
+      heading.textContent = title;
+      const grid = document.createElement("div");
+      grid.className = `artwork-grid${logo ? " logo-grid" : ""}`;
+      assets.forEach((asset, index) => grid.append(createCard(asset, index, assets, logo)));
+      container.append(heading, grid);
+    }
+
+    function openLightbox(items, index) {
+      lightboxItems = items;
+      lightboxIndex = index;
+      showLightboxItem();
+      dialog.showModal();
+    }
+
+    function showLightboxItem() {
+      const asset = lightboxItems[lightboxIndex];
+      const image = dialog.querySelector(".lightbox-image");
+      image.src = asset.url;
+      image.alt = asset.label;
+      dialog.querySelector(".lightbox-title").textContent = asset.label;
+      dialog.querySelector(".lightbox-download").onclick = () => window.open(asset.url, "_blank", "noopener,noreferrer");
+      dialog.querySelector(".lightbox-prev").hidden = lightboxItems.length < 2;
+      dialog.querySelector(".lightbox-next").hidden = lightboxItems.length < 2;
+    }
+
+    dialog.querySelector(".lightbox-prev").addEventListener("click", () => {
+      lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
+      showLightboxItem();
+    });
+    dialog.querySelector(".lightbox-next").addEventListener("click", () => {
+      lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
+      showLightboxItem();
+    });
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft") dialog.querySelector(".lightbox-prev").click();
+      if (event.key === "ArrowRight") dialog.querySelector(".lightbox-next").click();
+    });
+
+    async function loadArtwork() {
+      try {
+        const response = await fetch(treeUrl);
+        if (!response.ok) throw new Error("Artwork repository is unavailable.");
+        const tree = await response.json();
+        const paths = tree.tree.filter(entry => entry.type === "blob" && imagePattern.test(entry.path)).map(entry => entry.path);
+
+        const wallpapers = paths.filter(path => path.startsWith("wallpapers/") || path.startsWith("kde/wallpapers/"))
+          .sort()
+          .map(path => ({ path, url: assetUrl(path), label: titleFromPath(path) }));
+        const logos = paths.filter(path => path.startsWith("branding/logos/") && !path.includes("/favicon/"))
+          .sort()
+          .map(path => ({ path, url: assetUrl(path), label: titleFromPath(path) }));
+        const screenshots = paths.filter(path => path.startsWith("screenshots/"))
+          .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+          .map(path => ({ path, url: assetUrl(path), label: titleFromPath(path) }));
+
+        renderSection("screenshots", "Desktop Screenshots", screenshots);
+        renderSection("wallpapers", "Wallpapers", wallpapers);
+        renderSection("logos", "Logos", logos, true);
+
+        const gallery = document.querySelector(".artworks-main .container");
+        gallery.append(document.getElementById("screenshots"));
+        gallery.append(document.getElementById("wallpapers"));
+        gallery.append(document.getElementById("logos"));
+      } catch (error) {
+        document.getElementById("artwork-loading").textContent =
+          "The artwork repository could not be loaded. Please try again later.";
+      }
+    }
+
+    loadArtwork().finally(() => {
+      document.getElementById("artwork-loading").remove();
+    });
+  </script>
 </body>
 </html>
