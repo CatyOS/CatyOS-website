@@ -1113,6 +1113,203 @@ h3 {
   text-decoration: none;
 }
 
+.installation-timeline {
+  padding-bottom: 96px;
+}
+
+.installation-heading {
+  margin-bottom: 54px;
+  text-align: center;
+}
+
+.installation-heading .eyebrow {
+  margin-bottom: 12px;
+  color: var(--color-violet);
+  font-weight: var(--font-weight-regular);
+}
+
+.installation-heading h2 {
+  margin: 0;
+  font-size: clamp(36px, 4.2vw, 50px);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.installation-timeline-layout {
+  position: relative;
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.timeline-progress {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 76px;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.timeline-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleY(var(--timeline-progress, 0));
+  transform-origin: top;
+  background: var(--color-violet);
+  will-change: transform;
+}
+
+.timeline-step {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
+  align-items: center;
+  min-height: 230px;
+}
+
+.timeline-step + .timeline-step {
+  margin-top: 18px;
+}
+
+.timeline-card {
+  max-width: 430px;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background:
+    linear-gradient(145deg, rgb(197 182 215 / 6%), transparent 44%),
+    var(--color-footer);
+  box-shadow: 0 16px 36px rgb(0 0 0 / 10%);
+  opacity: 0;
+  transition: opacity 620ms ease, transform 620ms ease, border-color 180ms ease;
+}
+
+.timeline-step-left .timeline-card {
+  justify-self: end;
+  transform: translateX(-34px);
+}
+
+.timeline-step-right .timeline-card {
+  justify-self: start;
+  transform: translateX(34px);
+}
+
+.timeline-step.is-visible .timeline-card {
+  border-color: #625c6b;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.timeline-step-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--color-violet);
+  font-size: 11px;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0.12em;
+}
+
+.timeline-card h3 {
+  margin: 0 0 8px;
+  font-size: clamp(21px, 2.2vw, 27px);
+  letter-spacing: -0.035em;
+}
+
+.timeline-card p {
+  margin: 0 0 18px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.timeline-card code {
+  color: var(--color-white);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.timeline-marker {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  justify-self: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-hero);
+  color: var(--color-text-secondary);
+  box-shadow: 0 0 0 8px var(--color-hero);
+  transition: border-color 300ms ease, background-color 300ms ease, color 300ms ease, transform 300ms ease;
+}
+
+.timeline-marker span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0.04em;
+}
+
+.timeline-step.is-visible .timeline-marker {
+  border-color: var(--color-violet);
+  background: var(--color-violet);
+  color: var(--color-hero);
+  transform: scale(1.06);
+}
+
+.timeline-button {
+  min-height: 44px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.timeline-button i {
+  font-size: 12px;
+}
+
+.timeline-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.timeline-tools span {
+  padding: 5px 9px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+
+.timeline-final-cta {
+  display: flex;
+  position: relative;
+  z-index: 2;
+  justify-content: center;
+  margin-top: 16px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 620ms ease, transform 620ms ease;
+}
+
+.timeline-final-cta.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.timeline-final-cta .button {
+  min-height: 48px;
+  border-radius: 9px;
+  background: var(--color-white);
+  color: var(--color-hero);
+}
+
 .news-content a {
   color: var(--color-white);
   font-size: 13px;
@@ -1430,7 +1627,101 @@ h3 {
   }
 }
 
+@media (max-width: 900px) {
+  .timeline-step {
+    grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+  }
+
+  .timeline-marker {
+    width: 50px;
+    height: 50px;
+  }
+}
+
 @media (max-width: 680px) {
+  .installation-timeline {
+    padding-bottom: 76px;
+  }
+
+  .installation-heading {
+    margin-bottom: 38px;
+  }
+
+  .installation-timeline-layout {
+    padding-left: 0;
+  }
+
+  .timeline-progress {
+    left: 18px;
+    bottom: 68px;
+  }
+
+  .timeline-step,
+  .timeline-step-left,
+  .timeline-step-right {
+    grid-template-columns: 36px minmax(0, 1fr);
+    align-items: start;
+    min-height: 0;
+  }
+
+  .timeline-step + .timeline-step {
+    margin-top: 28px;
+  }
+
+  .timeline-step-left .timeline-card,
+  .timeline-step-right .timeline-card {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: stretch;
+    max-width: none;
+  }
+
+  .timeline-step-left .timeline-card {
+    transform: none;
+  }
+
+  .timeline-step-right .timeline-card {
+    transform: none;
+  }
+
+  .timeline-step.is-visible .timeline-card {
+    transform: translateX(0);
+  }
+
+  .timeline-marker,
+  .timeline-step-left .timeline-marker,
+  .timeline-step-right .timeline-marker {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .timeline-marker {
+    width: 36px;
+    height: 36px;
+    box-shadow: 0 0 0 5px var(--color-hero);
+  }
+
+  .timeline-marker span {
+    font-size: 10px;
+  }
+
+  .timeline-empty {
+    display: none;
+  }
+
+  .timeline-card {
+    width: 100%;
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  .timeline-final-cta {
+    justify-content: flex-end;
+    margin-top: 28px;
+    padding-left: 50px;
+  }
+
   .release-overview {
     padding-bottom: 76px;
   }
@@ -1785,5 +2076,17 @@ h3 {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+  }
+
+  .timeline-card,
+  .timeline-step-left .timeline-card,
+  .timeline-step-right .timeline-card,
+  .timeline-final-cta {
+    opacity: 1;
+    transform: none;
+  }
+
+  .timeline-progress-fill {
+    transform: scaleY(1);
   }
 }
