@@ -867,6 +867,252 @@ h3 {
   color: var(--color-hero);
 }
 
+.release-overview {
+  padding-bottom: 112px;
+}
+
+.release-overview-heading {
+  margin: 0 0 32px;
+  font-size: clamp(36px, 4.2vw, 50px);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.release-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.release-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background:
+    linear-gradient(145deg, rgb(197 182 215 / 7%), transparent 42%),
+    var(--color-footer);
+  box-shadow: 0 18px 42px rgb(0 0 0 / 10%);
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.release-card:hover {
+  border-color: #625c6b;
+  transform: translateY(-2px);
+  box-shadow: 0 22px 48px rgb(0 0 0 / 16%);
+}
+
+.requirements-card,
+.download-card {
+  padding: 30px;
+}
+
+.release-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.release-card-eyebrow {
+  margin: 0 0 7px;
+  color: var(--color-violet);
+  font-size: 11px;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.release-card-header h2 {
+  margin: 0;
+  font-size: clamp(24px, 2.6vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.release-card-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: rgb(197 182 215 / 8%);
+  color: var(--color-violet);
+}
+
+.requirements-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: rgb(52 49 57 / 25%);
+}
+
+.requirements-column {
+  min-width: 0;
+  padding: 18px;
+}
+
+.requirements-column + .requirements-column {
+  border-left: 1px solid var(--color-border);
+}
+
+.requirements-column h3 {
+  margin: 0 0 12px;
+  color: var(--color-white);
+  font-size: 13px;
+  font-weight: var(--font-weight-regular);
+}
+
+.requirements-list {
+  display: grid;
+  margin: 0;
+  gap: 2px;
+}
+
+.requirements-list div {
+  min-width: 0;
+  padding: 9px 0;
+  border-top: 1px solid rgb(69 65 74 / 65%);
+}
+
+.requirements-list div:first-child {
+  border-top: 0;
+}
+
+.requirements-list dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+
+.requirements-list dt i {
+  width: 13px;
+  color: var(--color-violet);
+  text-align: center;
+}
+
+.requirements-list dd {
+  margin: 4px 0 0 21px;
+  color: var(--color-white);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.requirements-note {
+  margin: 18px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.download-card {
+  background:
+    radial-gradient(circle at 100% 0, rgb(197 182 215 / 16%), transparent 40%),
+    linear-gradient(145deg, rgb(52 49 57 / 52%), rgb(23 23 25 / 96%));
+}
+
+.release-status {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border: 1px solid rgb(197 182 215 / 38%);
+  border-radius: 999px;
+  color: var(--color-violet);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.release-status i {
+  font-size: 10px;
+}
+
+.download-card-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 30px 0 24px;
+  padding-block: 18px;
+  border-block: 1px solid var(--color-border);
+}
+
+.download-card-meta div {
+  min-width: 0;
+  padding-right: 12px;
+  border-right: 1px solid var(--color-border);
+}
+
+.download-card-meta div:last-child {
+  border-right: 0;
+}
+
+.download-card-meta span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+
+.download-card-meta strong {
+  display: block;
+  color: var(--color-white);
+  font-size: 13px;
+  font-weight: var(--font-weight-regular);
+}
+
+.release-download-button {
+  width: 100%;
+  min-height: 56px;
+  justify-content: flex-start;
+  border-radius: 9px;
+  font-size: 15px;
+}
+
+.release-download-button i {
+  margin-right: 4px;
+}
+
+.release-download-button > span {
+  margin-left: auto;
+  font-size: 16px;
+}
+
+.release-card-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.release-card-links a {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  text-decoration: underline;
+  text-decoration-color: var(--color-violet);
+  text-underline-offset: 4px;
+  transition: color 140ms ease;
+}
+
+.release-card-links a:hover {
+  color: var(--color-white);
+}
+
+.release-card-links a span {
+  margin-left: 5px;
+  color: var(--color-violet);
+  font-size: 10px;
+  text-decoration: none;
+}
+
 .news-content a {
   color: var(--color-white);
   font-size: 13px;
@@ -1144,6 +1390,10 @@ h3 {
 }
 
 @media (max-width: 900px) {
+  .release-overview-grid {
+    grid-template-columns: 1fr;
+  }
+
   .header-inner {
     flex-wrap: wrap;
     gap: 20px;
@@ -1181,6 +1431,58 @@ h3 {
 }
 
 @media (max-width: 680px) {
+  .release-overview {
+    padding-bottom: 76px;
+  }
+
+  .release-overview-grid {
+    gap: 16px;
+  }
+
+  .requirements-card,
+  .download-card {
+    padding: 20px;
+  }
+
+  .release-card-header {
+    margin-bottom: 20px;
+  }
+
+  .release-status {
+    max-width: 112px;
+    text-align: right;
+  }
+
+  .requirements-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .requirements-column + .requirements-column {
+    border-top: 1px solid var(--color-border);
+    border-left: 0;
+  }
+
+  .download-card-meta {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .download-card-meta div {
+    padding: 0 0 10px;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .download-card-meta div:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .release-card-links {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
   .container {
     width: min(var(--content-width), calc(100% - 40px));
   }

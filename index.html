@@ -145,7 +145,7 @@
   </div>
 </section>
 
-    <hr class="section-divider">
+    <!-- <hr class="section-divider"> -->
 
     <section class="news-section section-space" id="latest-news" aria-labelledby="news-heading">
       <div class="container">
@@ -171,6 +171,107 @@
             </li>
           </ol>
 
+        </div>
+      </div>
+    </section>
+
+    <section class="release-overview section-space" aria-label="System requirements and latest release">
+      <div class="container">
+        <h2 class="release-overview-heading">Get Started with CatyOS</h2>
+        <div class="release-overview-grid">
+        <article class="release-card requirements-card" aria-labelledby="requirements-heading">
+          <header class="release-card-header">
+            <div>
+              <p class="release-card-eyebrow">System requirements</p>
+              <h2 id="requirements-heading">Hardware compatibility</h2>
+            </div>
+            <i class="fa-solid fa-microchip release-card-icon" aria-hidden="true"></i>
+          </header>
+
+          <div class="requirements-columns" aria-label="Minimum and recommended requirements">
+            <div class="requirements-column">
+              <h3>Minimum</h3>
+              <dl class="requirements-list">
+                <div>
+                  <dt><i class="fa-solid fa-memory" aria-hidden="true"></i><span>CPU</span></dt>
+                  <dd>64-bit processor</dd>
+                </div>
+                <div>
+                  <dt><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span>RAM</span></dt>
+                  <dd>Not published</dd>
+                </div>
+                <div>
+                  <dt><i class="fa-solid fa-hard-drive" aria-hidden="true"></i><span>Storage</span></dt>
+                  <dd>Not published</dd>
+                </div>
+                <div>
+                  <dt><i class="fa-solid fa-display" aria-hidden="true"></i><span>GPU / Display</span></dt>
+                  <dd>Compatible Linux graphics</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="requirements-column">
+              <h3>Recommended</h3>
+              <dl class="requirements-list">
+                <div>
+                  <dt><i class="fa-solid fa-memory" aria-hidden="true"></i><span>CPU</span></dt>
+                  <dd>Not published</dd>
+                </div>
+                <div>
+                  <dt><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span>RAM</span></dt>
+                  <dd>Not published</dd>
+                </div>
+                <div>
+                  <dt><i class="fa-solid fa-hard-drive" aria-hidden="true"></i><span>Storage</span></dt>
+                  <dd>Not published</dd>
+                </div>
+                <div>
+                  <dt><i class="fa-solid fa-display" aria-hidden="true"></i><span>GPU / Display</span></dt>
+                  <dd>Not published</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <p class="requirements-note">CatyOS uses x86_64 and KDE Plasma. Official minimum and recommended values are pending publication.</p>
+        </article>
+
+        <article class="release-card download-card" aria-labelledby="download-card-heading">
+          <header class="release-card-header">
+            <div>
+              <p class="release-card-eyebrow">Latest release</p>
+              <h2 id="download-card-heading">CatyOS 2026.11.29</h2>
+            </div>
+            <span class="release-status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Official release</span>
+          </header>
+
+          <div class="download-card-meta" aria-label="Release details">
+            <div>
+              <span>ISO size</span>
+              <strong>2.21 GB</strong>
+            </div>
+            <div>
+              <span>Architecture</span>
+              <strong>x86_64</strong>
+            </div>
+            <div>
+              <span>Desktop</span>
+              <strong>KDE Plasma</strong>
+            </div>
+          </div>
+
+          <a class="button button-primary release-download-button" href="https://gitlab.com/catyos1/releases/-/releases">
+            <i class="fa-solid fa-download" aria-hidden="true"></i>
+            Download ISO
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <nav class="release-card-links" aria-label="Release resources">
+            <a href="pages/download.html">Checksums <span>Not published</span></a>
+            <a href="pages/changelog.html">Release notes <span aria-hidden="true">↗</span></a>
+          </nav>
+        </article>
         </div>
       </div>
     </section>
