@@ -86,8 +86,9 @@ accessible and maintainable website.
 
 ## Local Development
 
-The CatyOS website is a static website. No package manager,
-dependency installation or compilation step is required.
+The CatyOS website is built entirely with HTML, CSS and
+Vanilla JavaScript. No external dependencies, package
+managers, frameworks or compilation steps are required.
 
 ### 1. Clone the repository
 
@@ -96,32 +97,25 @@ git clone https://github.com/CatyOS/CatyOS-website.git
 cd CatyOS-website
 ```
 
-### 2. Start a local development server
+### 2. Open the website
 
-With Python 3 installed, run:
+Open `index.html` directly in your preferred web browser.
 
-```bash
-python3 -m http.server 8000
-```
+Alternatively, use a local development server such as
+the Live Server extension for Visual Studio Code.
 
-Open [http://localhost:8000](http://localhost:8000) in your browser.
-
-Alternatively, open `index.html` directly or use a local
-development server provided by your preferred editor.
-
-Using a local HTTP server is recommended when testing navigation,
-relative asset paths and browser-dependent functionality.
+A local server is optional and is not a project dependency.
 
 ### 3. Test your changes
 
 Before submitting a contribution, verify:
 
-- Desktop and mobile layouts.
+- Desktop and mobile responsiveness.
 - Navigation and internal links.
-- Images and other static assets.
+- Images and static assets.
 - Browser console errors.
 - Accessibility and readability.
-- Compatibility with GitHub Pages deployment.
+- Compatibility with GitHub Pages.
 
 ## Deployment
 
