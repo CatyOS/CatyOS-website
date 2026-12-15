@@ -59,14 +59,15 @@
                 <div><dt>Architecture</dt><dd>x86_64</dd></div>
                 <div><dt>Base distribution</dt><dd>Arch Linux</dd></div>
                 <div><dt>Desktop environment</dt><dd>KDE Plasma</dd></div>
-                <div><dt>Milestone</dt><dd>First official ISO release</dd></div>
+                <div><dt>Milestone</dt><dd>First public development preview</dd></div>
               </dl>
-              <h3>Introducing CatyOS 2026.12.15</h3>
-              <p>We are excited to announce the first official ISO release of CatyOS, an Arch Linux-based distribution featuring the KDE Plasma desktop environment.</p>
-              <p>This release marks an important milestone in the development of CatyOS and establishes the foundation for future improvements, features and community-driven development.</p>
+              <h3>Introducing the CatyOS 2026.12.15 development preview</h3>
+              <p>We are excited to announce the first public development preview of CatyOS, an Arch Linux-based distribution featuring the KDE Plasma desktop environment.</p>
+              <p>CatyOS has been successfully tested using an 8 GB USB drive as a live USB. Installation to internal storage may fail due to known installer issues, so we recommend exploring CatyOS through a live USB until these issues are resolved.</p>
+              <p>This preview marks an important milestone in the development of CatyOS and establishes the foundation for future improvements, features and community-driven development.</p>
               <p>As our initial release, CatyOS is still in its early stages of development. We welcome testing, feedback, bug reports and contributions from the open-source community.</p>
               <nav class="release-actions" aria-label="Release links">
-                <a class="button button-primary" href="https://gitlab.com/catyos1/releases/-/releases/v2026.11.29/downloads/catyos-2026.11.29-x86_64.iso">Download ISO</a>
+                <a class="button button-primary" href="https://gitlab.com/catyos1/releases/-/releases/v2026.12.15/downloads/catyos-2026.12.15-x86_64.iso">Download ISO</a>
                 <a href="https://gitlab.com/catyos1/releases/-/releases/v2026.12.15">View Release</a>
               </nav>
             </div>
@@ -75,6 +76,21 @@
       </ol>
     </div>
   </main>
+  <dialog class="download-confirmation" id="download-confirmation" aria-labelledby="download-confirmation-title" aria-describedby="download-confirmation-warning" aria-modal="true">
+    <div class="download-confirmation-content">
+      <p class="development-preview-badge">Development Preview</p>
+      <h2 id="download-confirmation-title">Before you download</h2>
+      <p id="download-confirmation-warning">CatyOS is currently a development preview. The live USB environment works, but installation to internal storage may fail due to known installer issues. We recommend exploring CatyOS through a live USB until these issues are resolved.</p>
+      <label class="download-confirmation-acknowledgment">
+        <input type="checkbox" id="download-confirmation-acknowledgment" required>
+        <span>I understand the current limitations and that internal storage installation may fail.</span>
+      </label>
+      <div class="download-confirmation-actions">
+        <button class="button button-primary" type="button" data-download-continue disabled>Continue to Download</button>
+        <button class="button button-secondary" type="button" data-download-cancel>Cancel</button>
+      </div>
+    </div>
+  </dialog>
   <footer class="site-footer">
     <div class="container">
       <div class="footer-main">
