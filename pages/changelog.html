@@ -41,34 +41,43 @@
       </a>
     </div>
   </header>
+
   <main id="main-content" class="section-space changelog-main">
     <div class="container">
       <h1 class="page-heading">News &amp; Changelog</h1>
       <hr class="section-divider">
       <ol class="news-list">
         <li>
-          <article class="news-entry" aria-labelledby="release-2026-12-15-title">
+          <article class="news-entry" aria-labelledby="development-2026-12-20-title">
             <div class="news-meta">
-              <span class="news-category">Latest Release</span>
-              <time class="news-date" datetime="2026-12-15">15 December 2026</time>
+              <span class="news-category">Development Update</span>
+              <time class="news-date" datetime="2026-12-20">20 December 2026</time>
             </div>
+
             <div class="news-content">
-              <h2 id="release-2026-12-15-title">CatyOS 2026.12.15</h2>
+              <h2 id="development-2026-12-20-title">CatyOS — Preparing Our First Public Preview</h2>
+
               <dl class="release-specs">
-                <div><dt>Release tag</dt><dd>v2026.12.15</dd></div>
+                <div><dt>Latest build</dt><dd>2026.12.19</dd></div>
                 <div><dt>Architecture</dt><dd>x86_64</dd></div>
                 <div><dt>Base distribution</dt><dd>Arch Linux</dd></div>
                 <div><dt>Desktop environment</dt><dd>KDE Plasma</dd></div>
-                <div><dt>Milestone</dt><dd>First public development preview</dd></div>
+                <div><dt>Status</dt><dd>Development Preview — Coming Soon</dd></div>
               </dl>
-              <h3>Introducing the CatyOS 2026.12.15 development preview</h3>
-              <p>We are excited to announce the first public development preview of CatyOS, an Arch Linux-based distribution featuring the KDE Plasma desktop environment.</p>
-              <p>CatyOS has been successfully tested using an 8 GB USB drive as a live USB. Installation to internal storage may fail due to known installer issues, so we recommend exploring CatyOS through a live USB until these issues are resolved.</p>
-              <p>This preview marks an important milestone in the development of CatyOS and establishes the foundation for future improvements, features and community-driven development.</p>
-              <p>As our initial release, CatyOS is still in its early stages of development. We welcome testing, feedback, bug reports and contributions from the open-source community.</p>
-              <nav class="release-actions" aria-label="Release links">
-                <a class="button button-primary" href="https://gitlab.com/catyos1/releases/-/releases/v2026.12.15/downloads/catyos-2026.12.15-x86_64.iso">Download ISO</a>
-                <a href="https://gitlab.com/catyos1/releases/-/releases/v2026.12.15">View Release</a>
+
+              <h3>Getting CatyOS ready for its first public preview</h3>
+
+              <p>Over the past few weeks, we have been working on CatyOS, an open-source Linux distribution built on Arch Linux and KDE Plasma.</p>
+
+              <p>Our latest ISO has been successfully built, with an optimized package selection, improved memory management and an experimental persistent USB architecture. The public download is not yet available as we prepare release distribution and continue hardware testing.</p>
+
+              <p>We have also published our technical documentation, covering the system architecture, build infrastructure, custom packages and engineering challenges encountered throughout development.</p>
+
+              <p>While we prepare the public preview, you can explore the project, review our source code and learn how CatyOS is built. Feedback, ideas and contributions from the open-source community are always welcome.</p>
+
+              <nav class="release-actions" aria-label="Project links">
+                <a class="button button-primary" href="https://gitlab.com/catyos1/releases/-/wikis/home">Explore Documentation</a>
+                <a href="https://github.com/CatyOS">View Source Code</a>
               </nav>
             </div>
           </article>
@@ -76,6 +85,7 @@
       </ol>
     </div>
   </main>
+
   <dialog class="download-confirmation" id="download-confirmation" aria-labelledby="download-confirmation-title" aria-describedby="download-confirmation-warning" aria-modal="true">
     <div class="download-confirmation-content">
       <p class="development-preview-badge">Development Preview</p>
@@ -91,20 +101,28 @@
       </div>
     </div>
   </dialog>
+
   <footer class="site-footer">
     <div class="container">
       <div class="footer-main">
         <div class="footer-about">
-          <a class="brand footer-brand" href="../index.html" aria-label="CatyOS home"><img class="brand-mark" src="https://catyos.github.io/catyos-artworks/branding/logos/website/for_website_logo.svg" alt="" aria-hidden="true" width="96" height="26"></a>
-          <p class="footer-tagline">A customizable Linux desktop built on Arch Linux and KDE Plasma.</p>
+          <a class="brand footer-brand" href="index.html" aria-label="CatyOS home">
+            <img class="brand-mark" src="https://catyos.github.io/catyos-artworks/branding/logos/website/for_website_logo.svg" alt="" aria-hidden="true" width="96" height="26">
+          </a>
+         <p class="footer-tagline">An open-source Linux experience built on Arch Linux, powered by KDE Plasma and shaped by curiosity.</p>
         </div>
         <nav class="footer-nav" aria-label="Quick links">
           <h2 class="footer-heading">Quick Links</h2>
           <div class="footer-nav-links">
-            <a href="../index.html">Home</a><a href="download.html">Download</a>
-            <a href="artworks.html">Artworks</a><a href="about.html">About</a>
-            <a href="documentation.html">Documentation</a><a href="changelog.html">Changelog</a>
-            <a href="community.html">Community</a><a href="contribute.html">Contribute</a><a href="https://discord.gg/NWPkyKrb3W" target="_blank" rel="noopener noreferrer">Discord Community</a>
+            <a href="index.html">Home</a>
+            <a href="pages/download.html">Download</a>
+            <a href="pages/artworks.html">Artworks</a>
+            <a href="pages/about.html">About</a>
+            <a href="pages/documentation.html">Documentation</a>
+            <a href="pages/changelog.html">Changelog</a>
+            <a href="pages/community.html">Community</a>
+            <a href="pages/contribute.html">Contribute</a>
+            <a href="https://discord.gg/NWPkyKrb3W" target="_blank" rel="noopener noreferrer">Discord Community</a>
           </div>
         </nav>
         <section class="footer-social-section" aria-labelledby="footer-social-heading">
@@ -112,13 +130,16 @@
           <p class="footer-tagline">Connect with the community and follow project updates.</p>
           <div class="footer-socials" aria-label="Social media">
             <a href="https://github.com/CatyOS" target="_blank" rel="noopener noreferrer" aria-label="CatyOS on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-            <a href="https://gitlab.com/CatyOS" target="_blank" rel="noopener noreferrer" aria-label="CatyOS on GitLab"><i class="fa-brands fa-gitlab" aria-hidden="true"></i></a>
-            <a href="https://reddit.com/r/CatyOS" target="_blank" rel="noopener noreferrer" aria-label="CatyOS on Reddit"><i class="fa-brands fa-reddit-alien" aria-hidden="true"></i></a>
+            <a href="https://gitlab.com/catyos1" target="_blank" rel="noopener noreferrer" aria-label="CatyOS on GitLab"><i class="fa-brands fa-gitlab" aria-hidden="true"></i></a>
+            <a href="#" target="#" rel="noopener noreferrer" aria-label="CatyOS on Reddit"><i class="fa-brands fa-reddit-alien" aria-hidden="true"></i></a>
             <a href="https://discord.gg/NWPkyKrb3W" target="_blank" rel="noopener noreferrer" aria-label="Discord Community"><i class="fa-brands fa-discord" aria-hidden="true"></i></a>
           </div>
         </section>
       </div>
-      <div class="footer-bottom"><span>© 2026 CatyOS contributors</span><span>Built by <a class="developer-link" href="https://github.com/AlisonPinto" target="_blank" rel="noopener noreferrer">Alison Pinto</a> and <a class="developer-link" href="https://github.com/PrafulCodes" target="_blank" rel="noopener noreferrer">Praful Mohite</a></span></div>
+      <div class="footer-bottom">
+        <span>© 2026 CatyOS contributors</span>
+        <span>Built by <a class="developer-link" href="https://github.com/AlisonPinto" target="_blank" rel="noopener noreferrer">Alison Pinto</a> and <a class="developer-link" href="https://github.com/PrafulCodes" target="_blank" rel="noopener noreferrer">Praful Mohite</a></span>
+      </div>
     </div>
   </footer>
 </body>
