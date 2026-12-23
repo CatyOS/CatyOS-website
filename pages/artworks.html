@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore and download official CatyOS wallpapers, logos and desktop screenshots.">
+  <meta name="description" content="Explore and download official CatyOS wallpapers and desktop screenshots.">
   <meta name="theme-color" content="#202023">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32x32.png">
@@ -58,18 +58,12 @@
       gap: 24px;
     }
 
-    .logo-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
-    }
-
     .artwork-card {
       min-width: 0;
     }
 
     .artwork-preview,
-    .artwork-preview img,
-    .logo-preview {
+    .artwork-preview img {
       display: block;
       width: 100%;
     }
@@ -86,29 +80,6 @@
     .artwork-preview img {
       aspect-ratio: 16 / 9;
       object-fit: cover;
-    }
-
-    .logo-preview {
-      display: grid;
-      aspect-ratio: 16 / 9;
-      place-items: center;
-      overflow: hidden;
-      border: 1px solid rgb(255 255 255 / 10%);
-      border-radius: 10px;
-    }
-
-    .logo-preview.is-dark {
-      background: #202023;
-    }
-
-    .logo-preview.is-light {
-      background: #f4f4f5;
-    }
-
-    .logo-preview img {
-      width: 84%;
-      height: 84%;
-      object-fit: contain;
     }
 
     .artwork-caption {
@@ -209,10 +180,6 @@
       .artwork-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-
-      .logo-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
     }
 
     @media (max-width: 680px) {
@@ -232,8 +199,7 @@
         margin-top: 52px;
       }
 
-      .artwork-grid,
-      .logo-grid {
+      .artwork-grid {
         grid-template-columns: 1fr;
         gap: 18px;
       }
@@ -272,7 +238,6 @@
 
       <div id="artwork-loading" class="artwork-status" role="status">Loading artwork…</div>
       <div id="wallpapers" hidden></div>
-      <div id="logos" hidden></div>
       <div id="screenshots" hidden></div>
     </div>
 
@@ -356,32 +321,21 @@
       return link;
     }
 
-    function createCard(asset, index, items, logo = false) {
+    function createCard(asset, index, items) {
       const card = document.createElement("article");
       card.className = "artwork-card";
 
-      if (logo) {
-        const preview = document.createElement("div");
-        preview.className = `logo-preview ${asset.path.includes("/main/") || asset.path.includes("/iso/") ? "is-dark" : "is-light"}`;
-        const image = document.createElement("img");
-        image.src = asset.url;
-        image.alt = asset.label;
-        image.loading = "lazy";
-        preview.append(image);
-        card.append(preview);
-      } else {
-        const preview = document.createElement("button");
-        preview.type = "button";
-        preview.className = "artwork-preview";
-        preview.setAttribute("aria-label", `View ${asset.label}`);
-        preview.addEventListener("click", () => openLightbox(items, index));
-        const image = document.createElement("img");
-        image.src = asset.url;
-        image.alt = asset.label;
-        image.loading = "lazy";
-        preview.append(image);
-        card.append(preview);
-      }
+      const preview = document.createElement("button");
+      preview.type = "button";
+      preview.className = "artwork-preview";
+      preview.setAttribute("aria-label", `View ${asset.label}`);
+      preview.addEventListener("click", () => openLightbox(items, index));
+      const image = document.createElement("img");
+      image.src = asset.url;
+      image.alt = asset.label;
+      image.loading = "lazy";
+      preview.append(image);
+      card.append(preview);
 
       const caption = document.createElement("div");
       caption.className = "artwork-caption";
@@ -392,7 +346,7 @@
       return card;
     }
 
-    function renderSection(containerId, title, assets, logo = false) {
+    function renderSection(containerId, title, assets) {
       if (!assets.length) return;
       const container = document.getElementById(containerId);
       container.hidden = false;
@@ -401,8 +355,8 @@
       const heading = document.createElement("h2");
       heading.textContent = title;
       const grid = document.createElement("div");
-      grid.className = `artwork-grid${logo ? " logo-grid" : ""}`;
-      assets.forEach((asset, index) => grid.append(createCard(asset, index, assets, logo)));
+      grid.className = "artwork-grid";
+      assets.forEach((asset, index) => grid.append(createCard(asset, index, assets)));
       container.append(heading, grid);
     }
 
@@ -450,21 +404,16 @@
         const wallpapers = paths.filter(path => path.startsWith("wallpapers/") || path.startsWith("kde/wallpapers/"))
           .sort()
           .map(path => ({ path, url: assetUrl(path), label: titleFromPath(path) }));
-        const logos = paths.filter(path => path.startsWith("branding/logos/") && !path.includes("/favicon/"))
-          .sort()
-          .map(path => ({ path, url: assetUrl(path), label: titleFromPath(path) }));
         const screenshots = paths.filter(path => path.startsWith("screenshots/"))
           .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
           .map(path => ({ path, url: assetUrl(path), label: titleFromPath(path) }));
 
         renderSection("screenshots", "Desktop Screenshots", screenshots);
         renderSection("wallpapers", "Wallpapers", wallpapers);
-        renderSection("logos", "Logos", logos, true);
 
         const gallery = document.querySelector(".artworks-main .container");
         gallery.append(document.getElementById("screenshots"));
         gallery.append(document.getElementById("wallpapers"));
-        gallery.append(document.getElementById("logos"));
       } catch (error) {
         document.getElementById("artwork-loading").textContent =
           "The artwork repository could not be loaded. Please try again later.";
