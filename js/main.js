@@ -1,3 +1,6 @@
+const CATYOS_DOWNLOAD_URL =
+  "https://catyosisosourceforge.codewithpraful2006-d38.workers.dev/download";
+
 const menuButton = document.querySelector(".menu-toggle");
 const primaryNavigation = document.querySelector("#primary-navigation");
 
@@ -8,7 +11,9 @@ if (menuButton && primaryNavigation) {
   };
 
   menuButton.addEventListener("click", () => {
-    const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+    const isExpanded =
+      menuButton.getAttribute("aria-expanded") === "true";
+
     menuButton.setAttribute("aria-expanded", String(!isExpanded));
     primaryNavigation.classList.toggle("is-open", !isExpanded);
   });
@@ -20,26 +25,40 @@ if (menuButton && primaryNavigation) {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+    if (
+      event.key === "Escape" &&
+      menuButton.getAttribute("aria-expanded") === "true"
+    ) {
       closeMenu();
       menuButton.focus();
     }
   });
 }
 
-const downloadConfirmation = document.querySelector("#download-confirmation");
+const downloadConfirmation = document.querySelector(
+  "#download-confirmation"
+);
 
 if (downloadConfirmation instanceof HTMLDialogElement) {
-  const acknowledgment = downloadConfirmation.querySelector("#download-confirmation-acknowledgment");
-  const continueButton = downloadConfirmation.querySelector("[data-download-continue]");
-  const cancelButton = downloadConfirmation.querySelector("[data-download-cancel]");
+  const acknowledgment = downloadConfirmation.querySelector(
+    "#download-confirmation-acknowledgment"
+  );
+
+  const continueButton = downloadConfirmation.querySelector(
+    "[data-download-continue]"
+  );
+
+  const cancelButton = downloadConfirmation.querySelector(
+    "[data-download-cancel]"
+  );
+
   let pendingDownload = null;
   let returnFocusTarget = null;
 
   if (
-    acknowledgment instanceof HTMLInputElement
-    && continueButton instanceof HTMLButtonElement
-    && cancelButton instanceof HTMLButtonElement
+    acknowledgment instanceof HTMLInputElement &&
+    continueButton instanceof HTMLButtonElement &&
+    cancelButton instanceof HTMLButtonElement
   ) {
     const closeConfirmation = () => {
       if (downloadConfirmation.open) {
@@ -53,23 +72,32 @@ if (downloadConfirmation instanceof HTMLDialogElement) {
       }
 
       const link = event.target.closest("a[href]");
+
       if (!(link instanceof HTMLAnchorElement)) {
         return;
       }
 
       const url = new URL(link.href);
+
       const isIsoDownload =
         url.pathname.toLowerCase().endsWith(".iso") ||
-        link.href.startsWith("https://downloads.sourceforge.net/project/catyos-iso/latest/download");
+        link.href.startsWith(
+          "https://downloads.sourceforge.net/project/catyos-iso/latest/download"
+        ) ||
+        link.href === CATYOS_DOWNLOAD_URL;
+
       if (!isIsoDownload) {
         return;
       }
 
       event.preventDefault();
+
       pendingDownload = link;
       returnFocusTarget = link;
+
       acknowledgment.checked = false;
       continueButton.disabled = true;
+
       downloadConfirmation.showModal();
       acknowledgment.focus();
     });
@@ -83,10 +111,10 @@ if (downloadConfirmation instanceof HTMLDialogElement) {
         return;
       }
 
-      const downloadUrl = pendingDownload.href;
       pendingDownload = null;
       closeConfirmation();
-      window.location.href = "https://downloads.sourceforge.net/project/catyos-iso/latest/download?use_mirror=auto";
+
+      window.location.assign(CATYOS_DOWNLOAD_URL);
     });
 
     cancelButton.addEventListener("click", closeConfirmation);
@@ -108,6 +136,7 @@ if (downloadConfirmation instanceof HTMLDialogElement) {
       acknowledgment.checked = false;
       continueButton.disabled = true;
       pendingDownload = null;
+
       returnFocusTarget?.focus();
       returnFocusTarget = null;
     });
