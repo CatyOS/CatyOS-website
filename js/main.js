@@ -53,7 +53,15 @@ if (downloadConfirmation instanceof HTMLDialogElement) {
       }
 
       const link = event.target.closest("a[href]");
-      if (!(link instanceof HTMLAnchorElement) || !new URL(link.href).pathname.toLowerCase().endsWith(".iso")) {
+      if (!(link instanceof HTMLAnchorElement)) {
+        return;
+      }
+
+      const url = new URL(link.href);
+      const isIsoDownload =
+        url.pathname.toLowerCase().endsWith(".iso") ||
+        link.href === "https://sourceforge.net/projects/catyos-iso/files/latest/download";
+      if (!isIsoDownload) {
         return;
       }
 
@@ -78,7 +86,7 @@ if (downloadConfirmation instanceof HTMLDialogElement) {
       const downloadUrl = pendingDownload.href;
       pendingDownload = null;
       closeConfirmation();
-      window.location.assign(downloadUrl);
+      window.open(downloadUrl, "_blank", "noopener,noreferrer");
     });
 
     cancelButton.addEventListener("click", closeConfirmation);
