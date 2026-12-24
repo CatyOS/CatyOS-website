@@ -60,7 +60,7 @@ if (downloadConfirmation instanceof HTMLDialogElement) {
       const url = new URL(link.href);
       const isIsoDownload =
         url.pathname.toLowerCase().endsWith(".iso") ||
-        link.href === "https://sourceforge.net/projects/catyos-iso/files/latest/download";
+        link.href.startsWith("https://downloads.sourceforge.net/project/catyos-iso/latest/download");
       if (!isIsoDownload) {
         return;
       }
@@ -86,7 +86,7 @@ if (downloadConfirmation instanceof HTMLDialogElement) {
       const downloadUrl = pendingDownload.href;
       pendingDownload = null;
       closeConfirmation();
-      window.open(downloadUrl, "_blank", "noopener,noreferrer");
+      window.location.href = "https://downloads.sourceforge.net/project/catyos-iso/latest/download?use_mirror=auto";
     });
 
     cancelButton.addEventListener("click", closeConfirmation);
