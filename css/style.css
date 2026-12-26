@@ -661,6 +661,17 @@ h3 {
   line-height: 1.55;
 }
 
+.community-hub-name {
+  color: #3daee9;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 140ms ease;
+}
+
+.community-hub-card:hover .community-hub-name {
+  color: #7fcaff;
+}
+
 .contribute-steps {
   margin: 24px 0 0;
 }
