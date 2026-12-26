@@ -305,7 +305,7 @@
             </div>
           </div>
 
-          <a class="button button-primary release-download-button" href="https://downloads.sourceforge.net/project/catyos-iso/latest/download?use_mirror=auto">
+          <a class="button button-primary release-download-button" href="https://catyosisosourceforge.codewithpraful2006-d38.workers.dev/download">
             <i class="fa-solid fa-download" aria-hidden="true"></i>
             Download ISO
             <span aria-hidden="true">→</span>
@@ -443,5 +443,21 @@
       </div>
     </div>
   </footer>
+
+  <dialog class="download-confirmation" id="download-confirmation" aria-labelledby="download-confirmation-title" aria-describedby="download-confirmation-warning" aria-modal="true">
+    <div class="download-confirmation-content">
+      <p class="development-preview-badge">Development Preview</p>
+      <h2 id="download-confirmation-title">Before you download</h2>
+      <p id="download-confirmation-warning">CatyOS is currently a development preview. The live USB environment works, but installation to internal storage may fail due to known installer issues. We recommend exploring CatyOS through a live USB until these issues are resolved. Downloads are hosted on SourceForge mirrors. Your browser should start the ISO download after confirmation.</p>
+      <label class="download-confirmation-acknowledgment">
+        <input type="checkbox" id="download-confirmation-acknowledgment" required>
+        <span>I understand the current limitations and that internal storage installation may fail.</span>
+      </label>
+      <div class="download-confirmation-actions">
+        <button class="button button-primary" type="button" data-download-continue disabled>Continue to Download</button>
+        <button class="button button-secondary" type="button" data-download-cancel>Cancel</button>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>
